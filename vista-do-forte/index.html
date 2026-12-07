@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vista do Forte · Cafeteria com cenário de cartão-postal em Vila Velha</title>
+<meta name="description" content="Cafeteria dentro do forte de 1702, no 38º Batalhão de Infantaria, na Prainha de Vila Velha. Café, bolos e a vista da baía de Vitória e da Terceira Ponte. Visita com agendamento.">
+<meta name="theme-color" content="#1b1d16">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232d3125' stroke='%23c8b68a' stroke-width='3'/%3E%3Cpath d='M18 30h24l-2 12a8 8 0 0 1-8 6h-4a8 8 0 0 1-8-6z' fill='%23e9dfc7'/%3E%3Cpath d='M42 33h3a4 4 0 0 1 0 8h-4' fill='none' stroke='%23e9dfc7' stroke-width='3'/%3E%3Cpath d='M27 24c-3-4 3-6 0-11M33 24c-3-4 3-6 0-11' fill='none' stroke='%23ec7a45' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- DEPLOY STEP: trocar pelas URLs absolutas do site no ar -->
+<meta property="og:title" content="Vista do Forte · Cafeteria">
+<meta property="og:description" content="Café com vista para três séculos. Prainha, Vila Velha, ES.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#topo" aria-label="Vista do Forte, voltar ao topo">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 30h24l-2 12a8 8 0 0 1-8 6h-4a8 8 0 0 1-8-6z" fill="currentColor"/><path d="M42 33h3a4 4 0 0 1 0 8h-4" fill="none" stroke="currentColor" stroke-width="3"/><path class="brand-steam" d="M27 24c-3-4 3-6 0-11M33 24c-3-4 3-6 0-11" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span class="brand-text"><strong>Vista do Forte</strong><small>Cafeteria</small></span>
+  </a>
+  <nav aria-label="Principal">
+    <ul class="nav-links">
+      <li><a href="#lugar">O lugar</a></li>
+      <li><a href="#forte">O forte</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#visitar">Como visitar</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-accent btn-sm" href="#agendar">Agendar visita</a>
+</header>
+
+<section class="hero" id="topo" aria-label="Abertura">
+  <div class="stage">
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="bands">
+      <div class="band fx-rise" data-a="0" data-b="0.22">
+        <p class="kicker chip">Prainha · Vila Velha · ES</p>
+        <h1 class="split">Café com vista para três séculos.</h1>
+        <p class="lede">Uma cafeteria dentro do forte de 1702, de frente para a baía de Vitória.</p>
+      </div>
+      <div class="band fx-drift" data-a="0.27" data-b="0.48">
+        <p class="h-band split">A ponte, a baía e a cidade inteira cabem na sua mesa.</p>
+        <p class="lede">Daqui você vê Vitória, Vila Velha e a Terceira Ponte de uma vez só.</p>
+      </div>
+      <div class="band fx-spread" data-a="0.53" data-b="0.74" data-ramp="0.05">
+        <p class="h-band split">Fique até as luzes da ponte acenderem.</p>
+        <p class="lede">A gente abre até as 20h. A melhor mesa é a que pega o pôr do sol.</p>
+      </div>
+      <div class="band band-final fx-settle" data-a="0.80" data-b="1">
+        <p class="kicker chip">Cafeteria no 38º Batalhão de Infantaria</p>
+        <h2 class="h-final split">Vista do Forte</h2>
+        <p class="lede">Cafeteria com cenário de cartão-postal. Visita com agendamento.</p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#agendar">Agendar minha visita</a>
+          <a class="btn btn-ghost" href="#cardapio">Ver o cardápio</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="static-copy">
+      <p class="kicker chip">Prainha · Vila Velha · ES</p>
+      <h1>Café com vista para três séculos.</h1>
+      <p class="lede">A Vista do Forte é a cafeteria dentro do forte de 1702, no 38º BI, de frente para a baía de Vitória e a Terceira Ponte.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#agendar">Agendar minha visita</a>
+        <a class="btn btn-ghost" href="#cardapio">Ver o cardápio</a>
+      </div>
+    </div>
+
+    <div class="clock chip" aria-hidden="true"><span class="clock-label">Hora no forte</span> <span class="clock-time">14h00</span></div>
+    <div class="cue" aria-hidden="true"><span>Role para o sol descer</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  </div>
+</section>
+
+<main id="main" tabindex="-1">
+
+  <!-- 01 O lugar -->
+  <section class="sec lugar" id="lugar">
+    <div class="wrap lugar-grid">
+      <div class="reveal">
+        <p class="kicker">01 · O lugar</p>
+        <h2 class="h2">Um café no meio de um <em>cartão-postal.</em></h2>
+      </div>
+      <div class="lugar-text reveal">
+        <p>A Vista do Forte fica dentro do 38º Batalhão de Infantaria, na Prainha de Vila Velha. Você chega, escolhe a mesa, e a baía de Vitória fica inteira na sua frente: a Terceira Ponte, a cidade do outro lado, os barcos entrando no canal.</p>
+        <p>Aqui ninguém toma café com pressa. A gente senta, pede mais uma fatia de bolo e fica vendo a luz mudar.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="stats reveal" aria-label="Números da Vista do Forte">
+        <li><span class="stat-num" data-count="1702">1702</span><span class="stat-label">ano em que o forte foi erguido</span></li>
+        <li><span class="stat-num"><span data-count="98">98</span> mil</span><span class="stat-label">pessoas acompanham no Instagram</span></li>
+        <li><span class="stat-num" data-count="6">6</span><span class="stat-label">dias por semana, de terça a domingo</span></li>
+        <li><span class="stat-num">20h</span><span class="stat-label">a última luz do dia, ainda na mesa</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 O forte -->
+  <section class="sec forte" id="forte">
+    <div class="wrap forte-grid">
+      <div class="forte-head reveal">
+        <p class="kicker">02 · O forte</p>
+        <h2 class="h2">Antes do café, a guarda da baía.</h2>
+        <p class="sub">Três séculos de muralha de pedra. Hoje ela segura a sua xícara.</p>
+        <svg class="fort-drawing" viewBox="0 0 320 150" aria-hidden="true">
+          <path class="draw" d="M8 132h304M24 132V92h196v40M220 92l14-10h52l14 10v40M40 92V78h14v14M70 92V78h14v14M100 92V78h14v14M130 92V78h14v14M160 92V78h14v14M190 92V78h14v14M250 82V50a10 10 0 0 1 20 0v32M246 50h28l-14-16z M258 62v10"/>
+        </svg>
+      </div>
+      <ol class="timeline">
+        <svg class="tl-line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0V100" pathLength="1"/></svg>
+        <li class="tl-item reveal"><span class="tl-year">1702</span><h3>Erguido para vigiar a barra</h3><p>O Forte São Francisco Xavier foi levantado para proteger a entrada da baía de Vitória. É uma das construções mais antigas do Espírito Santo.</p></li>
+        <li class="tl-item reveal"><span class="tl-year">Exército</span><h3>Casa do 38º BI</h3><p>O forte segue como área do Exército, sede do 38º Batalhão de Infantaria. Por isso a visita é com agendamento.</p></li>
+        <li class="tl-item reveal"><span class="tl-year">Cultura</span><h3>Salas de exposição</h3><p>O espaço ganhou salas de exposição permanente e temporária, abertas para quem vem visitar.</p></li>
+        <li class="tl-item reveal"><span class="tl-year">Hoje</span><h3>O Pátio Vista do Forte</h3><p>O pátio virou cafeteria. Muralha de pedra de um lado, a baía do outro, e um café no meio.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 Cardápio -->
+  <section class="sec cardapio" id="cardapio">
+    <div class="wrap">
+      <div class="cardapio-head reveal">
+        <p class="kicker">03 · Cardápio</p>
+        <h2 class="h2">O que vai na mesa.</h2>
+        <p class="sub">Café de verdade e coisa boa para acompanhar. O cardápio completo e os preços ficam no balcão e no nosso Instagram.</p>
+      </div>
+      <ul class="menu stagger">
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 28h30l-3 18a8 8 0 0 1-8 7h-8a8 8 0 0 1-8-7z"/><path d="M44 32h4a5 5 0 0 1 0 10h-5"/><path class="steam" d="M24 22c-3-4 3-6 0-10M32 22c-3-4 3-6 0-10"/><path d="M10 56h40"/></svg><h3>Cafés</h3><p>Do espresso ao coado, feito na hora.</p></li>
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 26h32l-4 24a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5z"/><path d="M16 26c2-6 9-8 16-8s14 2 16 8"/><path d="M26 18c0-3 3-4 6-4s6 1 6 4"/><path class="steam" d="M32 12c-2-3 2-5 0-8"/></svg><h3>Cappuccinos</h3><p>Cremosos, para tomar devagar olhando o mar.</p></li>
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46l40-16v18H10z"/><path d="M10 46l40-16"/><path d="M10 40l40-16M50 24v6"/><path d="M10 40v6"/><path class="steam" d="M30 20c0-4 4-4 4-8"/></svg><h3>Bolos e tortas</h3><p>Fatias altas e recheio generoso. Pergunte o do dia.</p></li>
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="40" r="10"/><circle cx="42" cy="40" r="10"/><circle cx="32" cy="26" r="10"/><path class="steam" d="M30 12c-2-3 2-5 0-8M36 12c-2-3 2-5 0-8"/></svg><h3>Pão de queijo</h3><p>Quentinho, do jeito que tem que ser.</p></li>
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="22" ry="8"/><path d="M14 38c4-6 32-6 36 0"/><path d="M18 34c4-5 24-5 28 0"/><path class="steam" d="M28 22c-2-3 2-5 0-8M36 22c-2-3 2-5 0-8"/></svg><h3>Panquecas e omeletes</h3><p>Para quem chegou com fome de verdade.</p></li>
+        <li class="menu-card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 34h32l-4 18H20z"/><path d="M14 34c2-8 10-12 18-12s16 4 18 12"/><path d="M24 28l4 3M36 27l-3 4"/><path class="steam" d="M32 16c-2-3 2-5 0-8"/></svg><h3>Empadas</h3><p>Salgado caseiro para equilibrar o doce.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 A hora certa -->
+  <section class="sec horas" id="horas">
+    <div class="wrap horas-grid">
+      <div class="horas-head reveal">
+        <p class="kicker">04 · A hora certa</p>
+        <h2 class="h2">Cada horário, uma vista diferente.</h2>
+        <p class="sub">Venha à tarde para a luz limpa, no fim do dia para o pôr do sol, ou fique até a ponte acender.</p>
+      </div>
+      <ul class="cards stagger">
+        <li class="postcard"><canvas data-t="0.08" aria-hidden="true"></canvas><div class="pc-cap"><span class="mono">14h</span><strong>Tarde clara</strong><span>Céu aberto e a cidade nítida do outro lado.</span></div></li>
+        <li class="postcard"><canvas data-t="0.58" aria-hidden="true"></canvas><div class="pc-cap"><span class="mono">17h30</span><strong>Hora dourada</strong><span>A luz deita na baía. É a hora das fotos.</span></div></li>
+        <li class="postcard"><canvas data-t="0.96" aria-hidden="true"></canvas><div class="pc-cap"><span class="mono">20h</span><strong>Luzes da ponte</strong><span>A Terceira Ponte acende e o último café sai.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 Como visitar -->
+  <section class="sec visitar" id="visitar">
+    <div class="wrap visitar-grid">
+      <div class="visitar-info">
+        <div class="reveal">
+          <p class="kicker">05 · Como visitar</p>
+          <h2 class="h2">Visitar é simples. Só precisa agendar.</h2>
+        </div>
+        <ol class="steps stagger">
+          <li class="step"><span class="step-n">1</span><div><h3>Agende</h3><p>Escolha o dia e o horário pelo link de agendamento ou pelo WhatsApp.</p></div></li>
+          <li class="step"><span class="step-n">2</span><div><h3>Chegue ao forte</h3><p>A entrada é pelo 38º Batalhão de Infantaria, na Prainha, em Vila Velha. Tenha seu agendamento em mãos.</p></div></li>
+          <li class="step"><span class="step-n">3</span><div><h3>Escolha sua mesa</h3><p>Peça seu café e aproveite. Quer o pôr do sol? Chegue um pouco antes das 17h.</p></div></li>
+        </ol>
+        <div class="hours reveal" aria-label="Horário de funcionamento">
+          <div class="hours-row"><span>Terça a sexta</span><span class="mono">14h às 20h</span></div>
+          <div class="hours-row"><span>Sábado e domingo</span><span class="mono">10h às 20h</span></div>
+          <div class="hours-row off"><span>Segunda</span><span class="mono">fechado</span></div>
+        </div>
+      </div>
+
+      <div class="pour reveal" id="pour">
+        <p class="pour-hint">Segure o botão para passar o seu café.</p>
+        <svg class="pour-cup" viewBox="0 0 200 220" aria-hidden="true">
+          <defs><clipPath id="cupClip"><path d="M42 92h116l-10 74a26 26 0 0 1-26 22H78a26 26 0 0 1-26-22z"/></clipPath></defs>
+          <path class="pour-stream" d="M100 10V150"/>
+          <g clip-path="url(#cupClip)"><rect class="pour-fill" x="30" y="92" width="140" height="100"/><rect class="pour-crema" x="30" y="92" width="140" height="6"/></g>
+          <path class="pour-outline" d="M42 92h116l-10 74a26 26 0 0 1-26 22H78a26 26 0 0 1-26-22z"/>
+          <path class="pour-outline" d="M156 108h10a18 18 0 0 1 0 36h-14"/>
+          <path class="pour-outline" d="M24 200h152"/>
+          <g class="pour-steam"><path d="M84 78c-8-12 8-18 0-32"/><path d="M104 78c-8-12 8-18 0-32"/><path d="M124 78c-8-12 8-18 0-32"/></g>
+        </svg>
+        <button class="btn btn-hold" type="button" id="holdBtn"><span class="hold-bar" aria-hidden="true"></span><span class="hold-label">Segure para passar o café</span></button>
+        <div class="pour-done" aria-live="polite"><p class="pour-msg">Café passado. Agora é só escolher o dia.</p><a class="btn btn-accent" href="#agendar">Agendar minha visita</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Dúvidas -->
+  <section class="sec duvidas" id="duvidas">
+    <div class="wrap duvidas-grid">
+      <div class="reveal">
+        <p class="kicker">06 · Dúvidas</p>
+        <h2 class="h2">O que todo mundo pergunta antes de vir.</h2>
+        <p class="sub">Ficou alguma? Manda mensagem no Instagram que a gente responde.</p>
+      </div>
+      <div class="faq stagger">
+        <details><summary>Precisa agendar?</summary><p>Sim. A visita é feita com agendamento, pelo link do nosso perfil ou pelo WhatsApp. Assim a gente garante seu lugar e a sua entrada no forte.</p></details>
+        <details><summary>Quais são os horários?</summary><p>Terça a sexta, das 14h às 20h. Sábado e domingo, das 10h às 20h. Às segundas a cafeteria fica fechada.</p></details>
+        <details><summary>Onde fica?</summary><p>Dentro do 38º Batalhão de Infantaria, no Forte São Francisco Xavier, na Prainha, em Vila Velha (ES). <a href="https://www.google.com/maps/search/?api=1&amp;query=38%C2%BA+Batalh%C3%A3o+de+Infantaria+Vila+Velha" target="_blank" rel="noopener">Abrir no mapa</a>.</p></details>
+        <details><summary>Qual o melhor horário para fotos?</summary><p>O fim da tarde. Perto das 17h a luz fica dourada sobre a baía, e quando escurece a Terceira Ponte acende.</p></details>
+        <details><summary>Posso levar as crianças?</summary><p>Pode, famílias são muito bem-vindas. Só lembre que o forte é área militar, então vale seguir as orientações da equipe.</p></details>
+        <details><summary>Vocês fazem parcerias?</summary><p>Fazemos. Veja o destaque #Publi no nosso Instagram e mande sua proposta por mensagem.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Agendar -->
+  <section class="sec agendar" id="agendar">
+    <canvas class="agendar-bg" data-t="0.86" aria-hidden="true"></canvas>
+    <div class="agendar-shade" aria-hidden="true"></div>
+    <div class="wrap agendar-inner">
+      <div class="reveal">
+        <p class="kicker">07 · Sua visita</p>
+        <h2 class="h2">Sua mesa com vista está esperando.</h2>
+        <p class="sub">Escolha o dia. A gente cuida do café.</p>
+      </div>
+      <form class="form reveal" id="visitForm" novalidate>
+        <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required></div>
+        <div class="field-row">
+          <div class="field"><label for="f-data">Dia</label><input id="f-data" name="data" type="date" required></div>
+          <div class="field"><label for="f-pessoas">Pessoas</label><input id="f-pessoas" name="pessoas" type="number" min="1" max="20" value="2" inputmode="numeric" required></div>
+        </div>
+        <div class="field"><label for="f-periodo">Melhor momento</label>
+          <select id="f-periodo" name="periodo">
+            <option>Tarde, das 14h às 17h</option>
+            <option selected>Pôr do sol, das 17h às 20h</option>
+            <option>Manhã de fim de semana, a partir das 10h</option>
+          </select>
+        </div>
+        <p class="form-error" role="alert" hidden>Preencha seu nome e o dia, por favor.</p>
+        <button class="btn btn-accent btn-wide" type="submit">Quero agendar</button>
+        <p class="form-note">Ao enviar, abrimos o agendamento oficial da Vista do Forte com o seu pedido pronto.</p>
+        <div class="form-ok" hidden tabindex="-1">
+          <p class="ok-title">Seu pedido está pronto.</p>
+          <p class="ok-text">Abrimos o agendamento oficial em outra aba. Se ela não abriu, <a class="ok-link" href="#" target="_blank" rel="noopener">toque aqui</a>. Seu resumo:</p>
+          <pre class="ok-summary"></pre>
+          <button class="btn btn-ghost btn-sm ok-copy" type="button">Copiar resumo</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">Vista do Forte</p>
+      <p>Cafeteria com cenário de cartão-postal.</p>
+    </div>
+    <div>
+      <p class="footer-h">Onde</p>
+      <p>38º Batalhão de Infantaria<br>Forte São Francisco Xavier<br>Prainha, Vila Velha, ES</p>
+    </div>
+    <div>
+      <p class="footer-h">Quando</p>
+      <p>Terça a sexta, 14h às 20h<br>Sábado e domingo, 10h às 20h</p>
+    </div>
+    <div>
+      <p class="footer-h">Siga</p>
+      <p><a href="https://www.instagram.com/cafeteriavistadoforte/" target="_blank" rel="noopener">Instagram @cafeteriavistadoforte</a><br><a href="https://www.facebook.com/search/top?q=Vista%20do%20Forte" target="_blank" rel="noopener">Facebook Vista do Forte</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Cafeteria Vista do Forte</p>
+    <p>As cenas da baía são ilustrações desenhadas para este site.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
