@@ -4,358 +4,281 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tulha · Café da roça passado no pano e cookie saindo do forno</title>
-<meta name="claude:search" content="Site de uma cafeteria fictícia de café da roça e cookies, em tons de café torrado com serifa creme. O topo mostra um coado de pano que enche a caneca conforme a página rola, seguido de vitrine de cookies, cardápio com preços em abas, um botão de segurar para coar, perguntas frequentes e formulário de reserva. Parecido com uma landing page de cafeteria ou confeitaria.">
-
-<meta name="description" content="Tulha é uma cafeteria de café da roça e cookie de forno. Coado de pano de sítio pequeno de Minas, cookie assado a cada hora, cardápio com preços e reserva de mesa.">
+<meta name="claude:search" content="Site de uma cafeteria fictícia de café da roça e cookies. O topo é uma vitrine guiada pelo scroll em que cookies rolam pela tela e o fundo muda de cor a cada sabor, até um carimbo revelar a página creme. Tem caixa de cookies montável com total em reais, cardápio com preços em abas, novidades, os sítios de origem, canais de pedido, horários e perguntas.">
+<meta name="description" content="Tulha é uma cafeteria de café da roça e cookie de forno em Belo Horizonte. Coado de pano de sítio pequeno de Minas, cookie assado a cada hora, cardápio com preços e caixa para montar.">
 <meta name="theme-color" content="#2a1911">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a1911'/%3E%3Cellipse cx='32' cy='33' rx='13' ry='18' fill='none' stroke='%23f4e8d6' stroke-width='4' transform='rotate(28 32 33)'/%3E%3Cpath d='M26 20c8 7 4 19 12 26' fill='none' stroke='%23b23c26' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%232a1911'/%3E%3Cellipse cx='32' cy='33' rx='12' ry='17' fill='none' stroke='%23f3e6d0' stroke-width='4' transform='rotate(28 32 33)'/%3E%3Cpath d='M27 21c8 7 3 18 10 24' fill='none' stroke='%23c4472f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:title" content="Tulha · Café da roça e cookie de forno">
-<meta property="og:description" content="Café passado no pano, cookie saindo do forno a cada hora. Veja o cardápio e reserve sua mesa.">
+<meta property="og:description" content="Café passado no pano, cookie saindo do forno a cada hora. Monte sua caixa e veja o cardápio.">
 <meta property="og:type" content="website">
 <!-- DEPLOY STEP: troque pelas URLs absolutas do ar -->
 <meta property="og:url" content="https://www.exemplo.com.br/">
-<meta property="og:image" content="https://www.exemplo.com.br/assets/og.jpg">
+<meta property="og:image" content="https://www.exemplo.com.br/assets/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="grain" aria-hidden="true"></div>
 
-<div class="ambient" aria-hidden="true"><div class="glow"></div><div class="grain"></div></div>
-
-<header class="nav" id="topo">
-  <a class="brand" href="#topo" aria-label="Tulha, voltar ao topo">
-    <span class="brand-name">tulha</span>
-    <span class="brand-tag">café da roça &amp; cookie de forno</span>
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#topo" aria-label="Tulha, voltar ao topo">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="lg-ring"/><ellipse cx="32" cy="33" rx="11" ry="16" class="lg-bean" transform="rotate(28 32 33)"/><path d="M27.5 22c7 6 3 17 9.5 22.5" class="lg-cut"/></svg>
+    <span>tulha</span>
   </a>
-  <nav aria-label="Principal">
-    <ul class="nav-links">
-      <li><a href="#cardapio">Cardápio</a></li>
-      <li><a href="#casa">A casa</a></li>
-      <li><a href="#perguntas">Perguntas</a></li>
-    </ul>
-  </nav>
-  <a class="pill" href="#reserva">Reservar mesa <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-</header>
+  <ul class="nav-links">
+    <li><a href="#caixa">Cookies</a></li>
+    <li><a href="#cardapio">Cardápio</a></li>
+    <li><a href="#casa">A casa</a></li>
+    <li><a href="#pedir">Como pedir</a></li>
+  </ul>
+  <a class="btn btn-accent btn-sm" href="#caixa">Pedir agora</a>
+</nav>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero" aria-label="Apresentação">
-  <div class="stage">
-    <div class="poster" aria-hidden="true"></div>
-    <video id="heroVideo" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+<!-- =================== HERO =================== -->
+<header class="hero" id="topo">
+  <div class="stage" id="stage">
+    <div class="tint" aria-hidden="true"></div>
+    <div class="tint" aria-hidden="true"></div>
+    <div class="tint" aria-hidden="true"></div>
+    <div class="tint" aria-hidden="true"></div>
+    <div class="ghosts" aria-hidden="true"></div>
+    <div class="crumbs" aria-hidden="true"></div>
+    <div class="vign" aria-hidden="true"></div>
 
-    <svg class="scene" viewBox="0 0 800 900" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="cookieG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#e5b46d"/><stop offset=".7" stop-color="#c98d45"/><stop offset="1" stop-color="#9c6630"/></radialGradient>
-        <linearGradient id="coffeeG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset=".25" stop-color="#4a2a17"/><stop offset="1" stop-color="#2a170d"/></linearGradient>
-        <linearGradient id="mugG" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc6"/><stop offset=".45" stop-color="#f7eedf"/><stop offset="1" stop-color="#d8c7ac"/></linearGradient>
-      </defs>
-      <g class="cam">
-        <!-- mesa -->
-        <path class="ln" pathLength="1" d="M40 826H770"/>
-        <path class="ln thin" pathLength="1" d="M70 846c180 6 470 6 690 0M110 866c200 4 400 4 620 0"/>
-        <!-- mancebo -->
-        <path class="ln" pathLength="1" d="M640 826V180M600 826h80M640 210H470"/>
-        <ellipse class="ln" pathLength="1" cx="436" cy="238" rx="48" ry="11" fill="none"/>
-        <!-- coador de pano -->
-        <path class="cloth" d="M392 238c6 60 26 140 44 182 18-42 38-122 44-182-26 12-62 12-88 0z"/>
-        <path class="ln" pathLength="1" d="M392 238c6 60 26 140 44 182 18-42 38-122 44-182"/>
-        <path class="ln thin" pathLength="1" d="M408 262c8 46 18 98 28 130M462 262c-6 40-14 86-22 120"/>
-        <ellipse class="drip" cx="436" cy="430" rx="4" ry="6"/>
-        <!-- fio de café -->
-        <path class="stream" d="M436 420V780"/>
-        <path class="stream hi" d="M435 420V780"/>
-        <!-- caneca -->
-        <path class="mug" d="M310 586h252l-16 208a30 30 0 0 1-30 28H356a30 30 0 0 1-30-28z"/>
-        <path class="mug-handle" d="M556 628c58-8 76 30 66 66-9 32-42 46-74 40"/>
-        <ellipse class="rim" cx="436" cy="588" rx="126" ry="16"/>
-        <ellipse class="inner" cx="436" cy="590" rx="116" ry="11"/>
-        <ellipse class="surface" cx="436" cy="591" rx="112" ry="10"/>
-        <!-- vapor -->
-        <path class="steam s1" d="M404 560c-18-30 16-48 0-80s14-48 2-74"/>
-        <path class="steam s2" d="M440 556c-14-34 18-54 2-88s12-44 4-70"/>
-        <path class="steam s3" d="M474 562c-16-26 14-44 0-74"/>
-        <!-- tábua e cookie -->
-        <path class="board" d="M70 806h196a14 14 0 0 1 0 20H70a14 14 0 0 1 0-20z"/>
-        <g class="cookie">
-          <ellipse cx="168" cy="790" rx="86" ry="24" fill="url(#cookieG)"/>
-          <path d="M84 786c20-14 150-16 168 0" fill="none" stroke="#f0cc8e" stroke-opacity=".5" stroke-width="2"/>
-          <g fill="#3a1f12"><path d="M120 780l14-4 6 9-12 5z"/><path d="M176 772l13 2 1 9-14 1z"/><path d="M206 788l12-3 5 8-13 3z"/><path d="M146 796l10-2 4 7-11 2z"/><path d="M98 792l9-3 3 6-9 3z"/></g>
-        </g>
-      </g>
-    </svg>
+    <div class="plate" aria-hidden="true">
+      <div class="shadow"></div>
+      <div class="cks"></div>
+      <svg class="stamp" viewBox="0 0 400 400">
+        <defs><path id="stampPath" d="M200 200m-148 0a148 148 0 1 1 296 0a148 148 0 1 1-296 0"/></defs>
+        <circle cx="200" cy="200" r="186" class="st-ring"/>
+        <circle cx="200" cy="200" r="112" class="st-ring thin"/>
+        <text class="st-txt"><textPath href="#stampPath">tulha · café da roça · cookie de forno · safra 26 ·</textPath></text>
+        <text x="200" y="192" class="st-big">LOTE</text>
+        <text x="200" y="238" class="st-big">26</text>
+      </svg>
+    </div>
 
-    <div class="scrim" aria-hidden="true"></div>
+    <div class="reveal-cream" aria-hidden="true"></div>
 
-    <div class="bands">
-      <div class="band" data-a="0" data-b="0.30" data-fx="drift">
-        <p class="kicker chip">Café da roça · cookie de forno</p>
-        <h1 class="display split">Café da roça, <em>passado no pano.</em></h1>
-        <p class="lede">Grão de sítio pequeno de Minas, coado devagar, do jeito que a vó fazia.</p>
-      </div>
-      <div class="band" data-a="0.36" data-b="0.64" data-fx="blur">
-        <p class="display h2like soft" aria-hidden="true">Cada gota <em>sem pressa.</em></p>
-        <p class="display h2like sharp">Cada gota <em>sem pressa.</em></p>
-        <p class="lede">Água a 92 graus, coador de pano, quatro minutos. É o tempo que o café pede.</p>
-      </div>
-      <div class="band last" data-a="0.72" data-b="1" data-fx="rise">
-        <p class="display h2like split">E do lado, <em>o cookie.</em></p>
-        <p class="lede stage2">Casquinha crocante, miolo mole, chocolate ainda derretendo. Sai do forno a cada hora.</p>
-        <div class="row stage3">
-          <a class="btn" href="#cardapio">Ver o cardápio</a>
-          <a class="btn ghost" href="#reserva">Reservar mesa</a>
+    <div class="band" data-a="0" data-b="0.15">
+      <p class="kicker">Tulha · café da roça em BH</p>
+      <h1 class="split">Café passado no pano. <span class="em">Cookie saindo do forno.</span></h1>
+      <p class="sub after">Grão de sítio pequeno de Minas e cookie assado a cada hora, na Savassi. Todos os dias, das 7h às 20h.</p>
+    </div>
+    <div class="band" data-a="0.20" data-b="0.44">
+      <p class="kicker after">O forno da casa</p>
+      <h2 class="split">Nove sabores, <span class="em">uma fornada por hora.</span></h2>
+      <p class="sub after">Do clássico meio amargo ao Romeu e Julieta com queijo canastra. Role e conheça alguns.</p>
+    </div>
+    <div class="band" data-a="0.50" data-b="0.72">
+      <p class="kicker after">Na hora de escolher</p>
+      <h2 class="split">Escolher um só <span class="em">não é justo.</span></h2>
+      <p class="sub after">Por isso a caixa leva seis.</p>
+    </div>
+
+    <div class="flavor" aria-hidden="true">
+      <div class="fc-stack"></div>
+      <div class="fdots"></div>
+    </div>
+
+    <div class="final">
+      <div class="final-in">
+        <p class="kicker f-item">Savassi · Belo Horizonte</p>
+        <h2 class="f-item">Especialistas em <span class="em">cookie</span> e café da roça.</h2>
+        <p class="f-item f-sub">Cookie grande, crocante na borda e mole no meio. Café coado na hora, com nome do sítio. Na mesa, no balcão ou na caixa para levar.</p>
+        <div class="f-item row">
+          <a class="btn btn-accent" href="#caixa">Montar minha caixa</a>
+          <a class="btn btn-line" href="#cardapio">Ver o cardápio</a>
         </div>
       </div>
     </div>
 
-    <div class="static-copy">
-      <p class="kicker chip">Café da roça · cookie de forno</p>
-      <p class="display" role="heading" aria-level="1">Café da roça, <em>passado no pano.</em></p>
-      <p class="lede">E do lado, o cookie que sai do forno a cada hora.</p>
-      <div class="row">
-        <a class="btn" href="#cardapio">Ver o cardápio</a>
-        <a class="btn ghost" href="#reserva">Reservar mesa</a>
-      </div>
-    </div>
-
-    <div class="hud chip" aria-hidden="true"><span class="hud-lbl">no coador</span> <span class="hud-val">0:00</span></div>
-    <div class="cue" aria-hidden="true">
-      <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><circle class="ring-fg" cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/></svg>
-      <span>role devagar</span>
-    </div>
+    <p class="hint" aria-hidden="true"><span>role para provar</span><i></i></p>
   </div>
-</section>
+</header>
 
 <main id="main" tabindex="-1">
 
-<!-- ============ A CASA ============ -->
-<section class="casa" id="casa" aria-labelledby="casa-t">
-  <div class="casa-text reveal">
-    <p class="label">A casa</p>
-    <h2 id="casa-t" class="display">Tulha é onde a fazenda guarda o café. A nossa guarda <em>também o forno.</em></h2>
-    <p>Na roça, a tulha é o paiol de madeira onde o café colhido descansa até virar xícara. A gente trouxe a ideia para a cidade: grão de três sítios pequenos do sul de Minas, torra da semana, e um forno que não para de tirar cookie.</p>
-    <p>Aqui nada é corrido. O coado leva quatro minutos. O cookie sai quando está pronto. E você toma o café sentado, numa mesa de madeira, sem ninguém apressando.</p>
+<!-- =================== A CASA =================== -->
+<section class="casa light" id="casa" aria-labelledby="casa-t">
+  <div class="wrap casa-grid">
+    <div class="casa-text">
+      <p class="eyebrow rv">A casa</p>
+      <h2 id="casa-t" class="rv">Tulha é onde a fazenda guarda o café. A nossa guarda <em>também o forno.</em></h2>
+      <p class="rv">Na roça, a tulha é o paiol de madeira onde o café colhido descansa até virar xícara. A gente trouxe a ideia para a Savassi: grão de três sítios pequenos do sul de Minas, torra da semana e um forno que não para de tirar cookie.</p>
+      <p class="rv">Aqui nada é corrido. O coado leva quatro minutos. O cookie sai quando está pronto. E dá para sentar numa mesa de madeira e tomar o café sem ninguém apressando.</p>
+      <ul class="stats rv" role="list">
+        <li><b data-count="9">9</b><span>sabores de cookie no forno</span></li>
+        <li><b data-count="4">4</b><span>minutos de coado em cada xícara</span></li>
+        <li><b data-count="3">3</b><span>sítios parceiros no sul de Minas</span></li>
+      </ul>
+    </div>
+    <div class="casa-art rv">
+      <figure class="ph ph-a">
+        <svg class="coado" viewBox="0 0 400 500" role="img" aria-label="Café passando no coador de pano sobre a caneca">
+          <path class="cd-ln" d="M330 470V60M300 470h60M330 84H232"/>
+          <ellipse class="cd-ln" cx="200" cy="92" rx="38" ry="9"/>
+          <path class="cd-cloth" d="M162 92c5 50 22 110 38 146 16-36 33-96 38-146-20 8-56 8-76 0z"/>
+          <path class="cd-ln thin" d="M175 112c6 38 14 78 23 104M226 112c-5 32-12 70-19 96"/>
+          <path class="cd-stream" d="M200 236V352"/>
+          <path class="cd-mug" d="M118 344h164l-10 118a20 20 0 0 1-20 18h-104a20 20 0 0 1-20-18z"/>
+          <path class="cd-handle" d="M278 372c40-6 52 20 45 44-6 22-28 30-50 26"/>
+          <ellipse cx="200" cy="346" rx="82" ry="10" class="cd-rim"/><ellipse cx="200" cy="348" rx="74" ry="7" class="cd-coffee"/>
+          <path class="cd-steam" d="M180 322c-10-20 10-30 0-52M214 320c-10-22 12-34 2-58"/>
+          <path class="cd-ln" d="M20 480h360"/>
+        </svg>
+        <figcaption class="tag">O coado de hoje</figcaption>
+      </figure>
+      <figure class="ph ph-b"><img src="assets/img/caixa.webp" alt="Caixa de madeira com seis cookies de sabores diferentes" width="1200" height="860" loading="lazy"></figure>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="sealP" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+        <circle cx="100" cy="100" r="96" class="seal-bg"/>
+        <g class="seal-spin"><text><textPath href="#sealP">passado no pano · feito sem pressa ·</textPath></text></g>
+        <g transform="translate(100 100) rotate(28)"><ellipse rx="17" ry="25" class="seal-bean"/><path d="M-3-22c10 11-6 27 4 44" class="seal-cut"/></g>
+      </svg>
+    </div>
   </div>
-  <ul class="numbers" role="list">
-    <li class="reveal"><span class="num" data-count="4">4</span><span class="unit">min</span><span class="cap">de coado em cada xícara</span></li>
-    <li class="reveal"><span class="num" data-count="1">1</span><span class="unit">fornada</span><span class="cap">de cookie a cada hora</span></li>
-    <li class="reveal"><span class="num" data-count="3">3</span><span class="unit">sítios</span><span class="cap">parceiros no sul de Minas</span></li>
-  </ul>
 </section>
 
-<!-- ============ COOKIE DA VEZ ============ -->
-<section class="vitrine" id="vitrine" aria-labelledby="vit-t" aria-roledescription="vitrine">
-  <div class="vit-frame">
-    <div class="vit-left">
-      <p class="label">Cookie da vez</p>
-      <h2 id="vit-t" class="display vit-name">Clássico <em>meio amargo</em></h2>
-      <p class="vit-desc">Massa de manteiga tostada, chocolate 70 por cento em pedaço grande e uma pitada de flor de sal por cima.</p>
-      <p class="vit-price"><span class="mono">R$</span> <span class="vit-val">14</span></p>
-      <div class="row">
-        <a class="btn" href="#reserva" data-encomenda>Encomendar este</a>
-        <div class="dots" role="tablist" aria-label="Escolha o cookie"></div>
+<!-- =================== MONTE SUA CAIXA =================== -->
+<section class="caixa dark" id="caixa" aria-labelledby="caixa-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Monte sua caixa</p>
+    <h2 id="caixa-t" class="rv">Escolha até seis. <em>A gente separa.</em></h2>
+    <p class="lede rv">Toque no mais para colocar o cookie na caixa. Ela fica pronta em uma hora, ainda morna.</p>
+    <div class="box-grid">
+      <ul class="cookies" role="list"></ul>
+      <aside class="box" aria-labelledby="box-t">
+        <h3 id="box-t">Sua caixa</h3>
+        <p class="box-sub">Escolha até 6 cookies. Toque num cookie da caixa para tirar.</p>
+        <div class="tray" role="list" aria-label="Cookies na caixa"></div>
+        <p class="box-total"><span>Total</span> <button type="button" class="clear">limpar</button> <strong class="sum">R$ 0,00</strong></p>
+        <p class="box-deal">Caixa completa com 6 sai por <b>R$ 84,00</b>.</p>
+        <button type="button" class="btn btn-accent btn-block send" disabled>Fechar pedido</button>
+        <p class="box-note" aria-live="polite"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CARDÁPIO =================== -->
+<section class="cardapio light" id="cardapio" aria-labelledby="card-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Cardápio</p>
+    <h2 id="card-t" class="rv">O resto do balcão <em>também tem lote.</em></h2>
+    <div class="menu-grid">
+      <div class="ficha rv" aria-live="polite">
+        <span class="ficha-hole" aria-hidden="true"></span>
+        <p class="ficha-lote">Lote 01</p>
+        <p class="ficha-cat">Cafés</p>
+        <p class="ficha-txt">Grão do sítio da semana, torra média, passado na hora.</p>
+        <dl class="ficha-dl"><div><dt>Origem</dt><dd>Sul de Minas</dd></div><div><dt>Altitude</dt><dd>1.100 m</dd></div><div><dt>Torra</dt><dd>Toda segunda</dd></div></dl>
+        <svg class="ficha-stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><text x="60" y="56">TULHA</text><text x="60" y="76">SAFRA 26</text></svg>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+        <div class="panels"></div>
+        <p class="menu-foot">Leite de aveia em qualquer café, mais R$ 3. Preços fictícios, criados para esta demonstração.</p>
       </div>
     </div>
-    <div class="vit-art" aria-hidden="true">
-      <div class="crumbs"></div>
-      <svg class="vit-cookie" viewBox="-110 -110 220 220"></svg>
+  </div>
+</section>
+
+<!-- =================== NOVIDADES =================== -->
+<section class="novidades light alt" aria-labelledby="nov-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Novidades</p>
+    <h2 id="nov-t" class="rv">O que acabou de <em>sair do forno.</em></h2>
+    <div class="news">
+      <article class="new rv">
+        <div class="new-ph art-pote" aria-hidden="true"><img src="assets/img/c-classico.webp" alt="" width="820" height="820" loading="lazy" class="np-c1"><span class="np-scoop"></span><img src="assets/img/c-cafe-cacau-sm.webp" alt="" width="360" height="360" loading="lazy" class="np-c2"><span class="pill-tag">Lançamento</span></div>
+        <div class="new-body"><p class="mini">Para comer de colher</p><h3>Affogato de cookie</h3><p>Cookie quente quebrado no pote, sorvete de doce de leite e um espresso por cima. Peça no balcão e conte o que achou.</p></div>
+      </article>
+      <article class="new rv">
+        <div class="new-ph art-box" aria-hidden="true"><img src="assets/img/caixa.webp" alt="" width="1200" height="860" loading="lazy"><span class="pill-tag">Dezembro</span></div>
+        <div class="new-body"><p class="mini">Para dar de presente</p><h3>Caixa de fim de ano</h3><p>Seis cookies, 250 g do lote da semana e um coador de pano, numa caixa de madeira. Encomendas até o dia 20.</p></div>
+      </article>
     </div>
-    <div class="vit-right">
-      <p class="vit-no display" aria-hidden="true">01</p>
-      <p class="label vit-stamp">Lote 01 · fornada das 15h</p>
-      <p class="vit-note">Crocante na borda.<br>Mole no meio.</p>
-      <p class="label">A seguir</p>
-      <p class="vit-next">Doce de leite com flor de sal</p>
-      <div class="arrows">
-        <button class="arrow" type="button" data-dir="-1" aria-label="Cookie anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-        <button class="arrow" type="button" data-dir="1" aria-label="Próximo cookie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- =================== SÍTIOS =================== -->
+<section class="sitios light" aria-labelledby="sit-t">
+  <div class="wrap">
+    <div class="sit-head"><p class="eyebrow rv">De onde vem</p><h2 id="sit-t" class="rv">Três sítios, <em>um café por semana.</em></h2></div>
+    <ul class="sit-row" role="list"></ul>
+  </div>
+</section>
+
+<!-- =================== COMO PEDIR =================== -->
+<section class="pedir dark" id="pedir" aria-labelledby="pedir-t">
+  <div class="wrap">
+    <p class="eyebrow rv">Como pedir</p>
+    <h2 id="pedir-t" class="rv">Na mesa, no balcão <em>ou na caixa.</em></h2>
+    <ul class="ways" role="list">
+      <li class="way way-hot rv"><span class="way-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18v-7h12v7M9 11V8h6v3"/></svg></span><h3>Reservar mesa</h3><p>Fim de semana enche. Reserve e a gente avisa a hora da próxima fornada.</p><a href="#reserva">Reservar <span aria-hidden="true">→</span></a></li>
+      <li class="way rv"><span class="way-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l3-4h12l3 4M12 5v15"/></svg></span><h3>Encomendar caixa</h3><p>Monte a caixa aqui no site. Fica pronta em uma hora para você buscar.</p><a href="#caixa">Montar caixa <span aria-hidden="true">→</span></a></li>
+      <li class="way rv"><span class="way-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19l1.4-4A7.5 7.5 0 1 1 9 17.6z"/></svg></span><h3>WhatsApp</h3><p>Para tirar dúvida, pedir sabor que acabou ou combinar festa.</p><span class="way-meta">(31) 9 0000 0000</span></li>
+      <li class="way rv"><span class="way-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>No balcão</h3><p>Sem reserva, por ordem de chegada. Pergunte qual cookie acabou de sair.</p><a href="#visite">Como chegar <span aria-hidden="true">→</span></a></li>
+    </ul>
+
+    <div class="visit" id="visite">
+      <div class="visit-text">
+        <p class="eyebrow">Visite</p>
+        <h3>Passa aqui <em>hoje?</em></h3>
+        <p class="addr">Rua das Tulhas, 120<br><span>Savassi, Belo Horizonte</span></p>
+        <ul class="days" role="list"></ul>
+        <p class="today-line" aria-live="polite"></p>
       </div>
-    </div>
-  </div>
-  <p class="sr-only vit-live" aria-live="polite"></p>
-</section>
-
-<!-- ============ CARDÁPIO ============ -->
-<section class="cardapio" id="cardapio" aria-labelledby="card-t">
-  <header class="card-head reveal">
-    <p class="label">Cardápio</p>
-    <h2 id="card-t" class="display">Cada item é <em>um lote.</em></h2>
-    <p>Como as sacas na tulha, tudo aqui tem origem e hora certa. Preços em reais, com serviço incluso.</p>
-  </header>
-
-  <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
-    <button role="tab" id="tab-cafes" aria-controls="p-cafes" aria-selected="true">Cafés</button>
-    <button role="tab" id="tab-cookies" aria-controls="p-cookies" aria-selected="false" tabindex="-1">Cookies</button>
-    <button role="tab" id="tab-roca" aria-controls="p-roca" aria-selected="false" tabindex="-1">Da roça</button>
-    <button role="tab" id="tab-levar" aria-controls="p-levar" aria-selected="false" tabindex="-1">Para levar</button>
-    <span class="tab-ink" aria-hidden="true"></span>
-  </div>
-
-  <div class="panels">
-    <div class="panel" id="p-cafes" role="tabpanel" aria-labelledby="tab-cafes">
-      <ul class="menu" role="list">
-        <li><span class="stamp">Lote 01</span><div class="mi"><h3>Coado de pano do dia</h3><p>Grão do sítio da semana, passado na hora. Pergunte as notas no balcão.</p></div><span class="price">R$ 9</span></li>
-        <li><span class="stamp">Lote 02</span><div class="mi"><h3>Café com leite da roça</h3><p>Coado forte com leite integral fervido e nata por cima.</p></div><span class="price">R$ 12</span></li>
-        <li><span class="stamp">Lote 03</span><div class="mi"><h3>Cappuccino de rapadura</h3><p>Espresso, leite vaporizado e rapadura ralada no lugar do açúcar.</p></div><span class="price">R$ 16</span></li>
-        <li><span class="stamp">Lote 04</span><div class="mi"><h3>Mocha de chocolate 70</h3><p>Espresso duplo, chocolate de cacau baiano derretido e leite cremoso.</p></div><span class="price">R$ 18</span></li>
-        <li><span class="stamp">Lote 05</span><div class="mi"><h3>Gelado de doce de leite</h3><p>Café coado frio, doce de leite de Minas e leite batido com gelo.</p></div><span class="price">R$ 19</span></li>
-        <li><span class="stamp">Lote 06</span><div class="mi"><h3>Cold brew de 18 horas</h3><p>Extraído a frio, servido puro com uma casca de laranja.</p></div><span class="price">R$ 17</span></li>
-      </ul>
-    </div>
-    <div class="panel" id="p-cookies" role="tabpanel" aria-labelledby="tab-cookies" hidden>
-      <ul class="menu" role="list">
-        <li><span class="stamp">Lote 07</span><div class="mi"><h3>Clássico meio amargo</h3><p>Manteiga tostada, chocolate 70 em pedaço grande e flor de sal.</p></div><span class="price">R$ 14</span></li>
-        <li><span class="stamp">Lote 08</span><div class="mi"><h3>Doce de leite com flor de sal</h3><p>Recheado de doce de leite de Minas, que escorre quando você parte.</p></div><span class="price">R$ 16</span></li>
-        <li><span class="stamp">Lote 09</span><div class="mi"><h3>Romeu e Julieta</h3><p>Goiabada cascão e queijo canastra meia cura dentro da massa.</p></div><span class="price">R$ 17</span></li>
-        <li><span class="stamp">Lote 10</span><div class="mi"><h3>Café com cacau</h3><p>Massa feita com o nosso café moído e gotas de chocolate ao leite.</p></div><span class="price">R$ 16</span></li>
-        <li><span class="stamp">Lote 11</span><div class="mi"><h3>Pé de moleque</h3><p>Amendoim torrado e rapadura caramelizada, crocante até o fim.</p></div><span class="price">R$ 15</span></li>
-        <li><span class="stamp">Lote 12</span><div class="mi"><h3>Recheado de avelã</h3><p>O mais pedido. Creme de avelã no meio, servido morno.</p></div><span class="price">R$ 19</span></li>
-      </ul>
-    </div>
-    <div class="panel" id="p-roca" role="tabpanel" aria-labelledby="tab-roca" hidden>
-      <ul class="menu" role="list">
-        <li><span class="stamp">Lote 13</span><div class="mi"><h3>Pão de queijo de canastra</h3><p>Porção com seis, saindo do forno junto com o cookie.</p></div><span class="price">R$ 14</span></li>
-        <li><span class="stamp">Lote 14</span><div class="mi"><h3>Bolo de fubá com goiabada</h3><p>Fatia generosa, cremoso por dentro, receita de família.</p></div><span class="price">R$ 13</span></li>
-        <li><span class="stamp">Lote 15</span><div class="mi"><h3>Broa de milho</h3><p>Com erva doce, do jeito de fogão a lenha.</p></div><span class="price">R$ 9</span></li>
-        <li><span class="stamp">Lote 16</span><div class="mi"><h3>Pão na chapa com manteiga da roça</h3><p>Pão de fermentação natural, manteiga com sal grosso.</p></div><span class="price">R$ 11</span></li>
-        <li><span class="stamp">Lote 17</span><div class="mi"><h3>Café da tarde para dois</h3><p>Dois coados, dois cookies à sua escolha e uma porção de pão de queijo.</p></div><span class="price">R$ 56</span></li>
-      </ul>
-    </div>
-    <div class="panel" id="p-levar" role="tabpanel" aria-labelledby="tab-levar" hidden>
-      <ul class="menu" role="list">
-        <li><span class="stamp">Lote 18</span><div class="mi"><h3>Caixa com 6 cookies</h3><p>Você escolhe os sabores. Pronta em uma hora, ainda morna.</p></div><span class="price">R$ 84</span></li>
-        <li><span class="stamp">Lote 19</span><div class="mi"><h3>Caixa com 12 cookies</h3><p>Para levar na visita, no escritório ou no aniversário.</p></div><span class="price">R$ 156</span></li>
-        <li><span class="stamp">Lote 20</span><div class="mi"><h3>Café em grão, 250 g</h3><p>O lote da semana, torra média, com a ficha do sítio.</p></div><span class="price">R$ 54</span></li>
-        <li><span class="stamp">Lote 21</span><div class="mi"><h3>Kit coado de pano</h3><p>Coador de pano, mancebo de madeira e 250 g de café.</p></div><span class="price">R$ 129</span></li>
-        <li><span class="stamp">Lote 22</span><div class="mi"><h3>Massa congelada, 6 cookies</h3><p>Para assar em casa em 12 minutos, com o mesmo miolo mole.</p></div><span class="price">R$ 72</span></li>
-      </ul>
-    </div>
-  </div>
-  <p class="menu-foot">Opções sem lactose no cardápio de cafés com leite de aveia (mais R$ 3). Cookie sem glúten às sextas, sob encomenda.</p>
-</section>
-
-<!-- ============ MOMENTO INTERATIVO ============ -->
-<section class="coar" id="coar" aria-labelledby="coar-t">
-  <div class="coar-copy reveal">
-    <p class="label">Faça você</p>
-    <h2 id="coar-t" class="display">Passe o seu <em>café.</em></h2>
-    <p>Segure o botão e deixe a água atravessar o pano. Solte antes e o café volta a pingar devagar. É assim que se faz aqui: sem pular etapa.</p>
-  </div>
-  <div class="coar-box">
-    <svg class="coar-art" viewBox="0 0 240 300" aria-hidden="true">
-      <defs><clipPath id="cupIn"><path d="M70 196h100l-8 70a12 12 0 0 1-12 10H90a12 12 0 0 1-12-10z"/></clipPath></defs>
-      <path class="ln-s" d="M120 30v12M80 44h80"/>
-      <path class="cloth-s" d="M88 50c4 36 18 76 32 96 14-20 28-60 32-96-20 8-44 8-64 0z"/>
-      <path class="ln-s" d="M88 50c4 36 18 76 32 96 14-20 28-60 32-96"/>
-      <path class="coar-stream" d="M120 146v126"/>
-      <path class="mug-s" d="M64 190h112l-9 78a14 14 0 0 1-14 12H87a14 14 0 0 1-14-12z"/>
-      <path class="ln-s" d="M172 206c26-2 34 14 30 30-4 14-20 20-34 16"/>
-      <g clip-path="url(#cupIn)"><rect class="coar-fill" x="60" y="196" width="120" height="90"/></g>
-    </svg>
-    <button class="hold" type="button" aria-describedby="coar-hint">
-      <span class="hold-ring" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/></svg></span>
-      <span class="hold-label">Segure para coar</span>
-    </button>
-    <p id="coar-hint" class="coar-hint">Segure com o mouse, o dedo ou a barra de espaço.</p>
-    <div class="coar-result" aria-live="polite">
-      <p class="label">O coado de hoje</p>
-      <p class="display r1">Sítio Boa Vista, <em>Carmo de Minas</em></p>
-      <p class="r2">Notas de rapadura, laranja e cacau. Colhido a 1.100 metros por dona Cida e o filho, o Tião.</p>
-      <a class="btn r3" href="#reserva">Quero provar este</a>
+      <form class="reserva" id="reserva" novalidate aria-labelledby="res-t">
+        <h3 id="res-t">Reservar mesa</h3>
+        <div class="fgrid">
+          <label class="f"><span>Seu nome</span><input name="nome" autocomplete="name" placeholder="Como chamamos você"></label>
+          <label class="f"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 9 0000 0000"></label>
+          <label class="f"><span>Dia</span><input name="dia" type="date"></label>
+          <label class="f"><span>Pessoas</span><select name="pessoas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 ou mais</option></select></label>
+        </div>
+        <p class="ferr" role="alert"></p>
+        <button class="btn btn-accent btn-block" type="submit">Reservar</button>
+        <div class="fok" tabindex="-1" hidden><p class="fok-t">Pronto, <em>está anotado.</em></p><p class="fok-m"></p><button type="button" class="btn btn-line btn-sm again">Fazer outra reserva</button></div>
+      </form>
     </div>
   </div>
 </section>
 
-<!-- ============ PASSOS ============ -->
-<section class="passos" id="passos" aria-labelledby="passos-t">
-  <h2 id="passos-t" class="display reveal">Três jeitos de pegar o <em>cookie quente.</em></h2>
-  <ol class="steps" role="list">
-    <li class="step reveal">
-      <svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="draw" pathLength="1" d="M12 46h40M16 46V30h32v16M22 30v-8h20v8M30 22v-6"/></svg>
-      <span class="step-n">01</span><h3>Reserve a mesa</h3><p>Diga o dia e quantas pessoas. A gente separa a mesa e avisa a hora da próxima fornada.</p>
-    </li>
-    <li class="step reveal">
-      <svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="draw" pathLength="1" d="M10 24h44v28H10zM10 24l8-10h28l8 10M32 14v38M22 34h-6"/></svg>
-      <span class="step-n">02</span><h3>Encomende a caixa</h3><p>Escolha os sabores pelo formulário. Fica pronta em uma hora, ainda morna, para você buscar.</p>
-    </li>
-    <li class="step reveal">
-      <svg class="step-ico" viewBox="0 0 64 64" aria-hidden="true"><path class="draw" pathLength="1" d="M14 40h30l-3 12H17zM44 42c8 0 8 8 0 8M22 34c-4-6 4-8 0-14M30 34c-4-6 4-8 0-14M38 34c-4-6 4-8 0-14"/></svg>
-      <span class="step-n">03</span><h3>Chegue no balcão</h3><p>Sem reserva também tem lugar no balcão, das 7h às 20h. Pergunte qual cookie acabou de sair.</p>
-    </li>
-  </ol>
-</section>
-
-<!-- ============ DEPOIMENTOS ============ -->
-<section class="vozes" aria-labelledby="vozes-t">
-  <h2 id="vozes-t" class="sr-only">O que dizem os clientes</h2>
-  <figure class="voz voz-main reveal">
-    <blockquote class="display">“É caro? Um pouco. Mas o cookie chega <em>quente de verdade</em> e o café tem gosto de casa de vó. Vale cada real.”</blockquote>
-    <figcaption><span class="mono">Marina R.</span> vem toda sexta</figcaption>
-  </figure>
-  <div class="voz-side">
-    <figure class="voz reveal"><blockquote>“Pedi a caixa de 12 para o aniversário do meu pai e ninguém acreditou que não era feito em casa.”</blockquote><figcaption><span class="mono">Paulo S.</span></figcaption></figure>
-    <figure class="voz reveal"><blockquote>“Primeiro lugar onde o coado do dia muda mesmo e o atendente sabe dizer de qual sítio veio.”</blockquote><figcaption><span class="mono">Letícia A.</span></figcaption></figure>
-  </div>
-</section>
-
-<!-- ============ PERGUNTAS ============ -->
-<section class="faq" id="perguntas" aria-labelledby="faq-t">
-  <div class="faq-head reveal">
-    <p class="label">Perguntas</p>
-    <h2 id="faq-t" class="display">O que todo mundo <em>pergunta antes.</em></h2>
-  </div>
-  <div class="faq-list">
-    <details><summary>É caro?</summary><p>O coado custa R$ 9 e o cookie mais pedido, R$ 19. É mais que padaria, sim. A diferença é o grão comprado direto de sítio pequeno, pago acima do mercado, e o cookie feito na hora com manteiga e chocolate de verdade. Quem quer economizar costuma pedir o café da tarde para dois.</p></details>
-    <details><summary>O cookie é quente mesmo ou fica na vitrine?</summary><p>Sai uma fornada por hora, sempre no minuto cheio. O que sobra da fornada anterior vira massa congelada para levar, nunca volta para a vitrine.</p></details>
-    <details><summary>O café é especial ou é só nome?</summary><p>Todo lote tem ficha: sítio, altitude, quem colheu e a pontuação. A ficha fica no balcão e vai junto no pacote de grão. Se o coado do dia não agradar, a gente passa outro.</p></details>
-    <details><summary>Dá para ir sem reservar?</summary><p>Dá. O balcão é por ordem de chegada. A reserva só garante a mesa no fim de semana, quando enche.</p></details>
-    <details><summary>Tem opção sem lactose ou sem glúten?</summary><p>Todo café com leite pode ser feito com leite de aveia. Cookie sem glúten sai às sextas, sob encomenda de um dia para o outro.</p></details>
-    <details><summary>Vocês entregam?</summary><p>Ainda não. Cookie viajando de moto chega frio, e a gente prefere não vender assim. A caixa fica pronta em uma hora para você buscar.</p></details>
-  </div>
-</section>
-
-<!-- ============ RESERVA ============ -->
-<section class="reserva" id="reserva" aria-labelledby="res-t">
-  <div class="res-art" aria-hidden="true"></div>
-  <div class="res-box">
-    <p class="label">Reserva e encomenda</p>
-    <h2 id="res-t" class="display">Guarde a sua mesa. <em>O forno a gente acende.</em></h2>
-    <form class="form" novalidate>
-      <fieldset class="mode">
-        <legend class="sr-only">O que você quer fazer</legend>
-        <label><input type="radio" name="tipo" value="mesa" checked><span>Reservar mesa</span></label>
-        <label><input type="radio" name="tipo" value="caixa"><span>Encomendar caixa</span></label>
-      </fieldset>
-      <div class="grid">
-        <label class="f"><span>Seu nome</span><input name="nome" autocomplete="name" required placeholder="Como chamamos você"></label>
-        <label class="f"><span>WhatsApp</span><input name="fone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 9 0000 0000"></label>
-        <label class="f"><span>Dia</span><input name="dia" type="date" required></label>
-        <label class="f only-mesa"><span>Pessoas</span><select name="pessoas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 ou mais</option></select></label>
-        <label class="f only-caixa" hidden><span>Caixa</span><select name="caixa"><option>6 cookies, R$ 84</option><option>12 cookies, R$ 156</option><option>Massa congelada, R$ 72</option></select></label>
-        <label class="f wide"><span>Algum recado</span><textarea name="msg" rows="3" placeholder="Sabores preferidos, aniversário, cadeira de bebê"></textarea></label>
-      </div>
-      <p class="form-err" role="alert"></p>
-      <button class="btn big" type="submit">Enviar pedido</button>
-      <p class="form-note">A gente responde pelo WhatsApp em até uma hora, no horário de funcionamento.</p>
-    </form>
-    <div class="ok" tabindex="-1" hidden>
-      <p class="display">Pronto, <em>está anotado.</em></p>
-      <p class="ok-msg">Vamos confirmar pelo WhatsApp. Até lá, o café está no coador.</p>
-      <button class="btn ghost again" type="button">Fazer outro pedido</button>
+<!-- =================== PERGUNTAS =================== -->
+<section class="faq light" id="faq" aria-labelledby="faq-t">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow rv">Dúvidas</p><h2 id="faq-t" class="rv">Antes de <em>pedir.</em></h2></div>
+    <div class="faq-list">
+      <details><summary>É caro?</summary><p>O coado custa R$ 9 e o cookie, de R$ 14 a R$ 19. É mais que padaria, sim. A diferença é o grão comprado direto de sítio pequeno e o cookie feito na hora com manteiga e chocolate de verdade. A caixa de seis sai por R$ 84, que é o jeito mais em conta.</p></details>
+      <details><summary>O cookie é quente mesmo?</summary><p>Sai uma fornada por hora, no minuto cheio. O que sobra da fornada anterior vira massa congelada para levar, nunca volta para a vitrine.</p></details>
+      <details><summary>Qual cookie pedir na primeira vez?</summary><p>O clássico meio amargo, para entender a massa. Se quiser algo que só tem aqui, vá de Romeu e Julieta com canastra.</p></details>
+      <details><summary>O café é especial ou é só nome?</summary><p>Todo lote tem ficha: sítio, altitude, quem colheu e a pontuação. A ficha fica no balcão. Se o coado do dia não agradar, a gente passa outro.</p></details>
+      <details><summary>Vocês entregam?</summary><p>Ainda não. Cookie viajando de moto chega frio, e a gente prefere não vender assim. A caixa fica pronta em uma hora para você buscar.</p></details>
+      <details><summary>Tem opção sem lactose ou sem glúten?</summary><p>Todo café com leite pode ser feito com leite de aveia. Cookie sem glúten sai às sextas, sob encomenda de um dia para o outro.</p></details>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="foot-brand"><span class="brand-name">tulha</span><p>Café da roça e cookie de forno.</p></div>
-  <div><p class="label">Endereço</p><p>Rua das Tulhas, 120<br>Savassi, Belo Horizonte</p></div>
-  <div><p class="label">Horário</p><p>Segunda a sábado, 7h às 20h<br>Domingo, 8h às 14h</p></div>
-  <div><p class="label">Fornadas</p><p>Toda hora cheia,<br>das 8h às 19h</p></div>
-  <p class="fict">Tulha é uma marca fictícia, criada para demonstração. Endereço, preços, pessoas e depoimentos são inventados.</p>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <svg class="foot-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="lg-ring"/><ellipse cx="32" cy="33" rx="11" ry="16" class="lg-bean" transform="rotate(28 32 33)"/><path d="M27.5 22c7 6 3 17 9.5 22.5" class="lg-cut"/></svg>
+      <p class="foot-line">Café passado no pano. <em>Cookie saindo do forno.</em></p>
+      <ul class="foot-links" role="list"><li><a href="#caixa">Montar caixa</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#reserva">Reservar mesa</a></li></ul>
+    </div>
+    <div class="foot-bot">
+      <p>Tulha Café · Rua das Tulhas, 120, Savassi, Belo Horizonte</p>
+      <p>Todos os dias, das 7h às 20h</p>
+    </div>
+    <p class="fict">Tulha é uma marca fictícia, criada para demonstração. Endereço, telefone, preços e pessoas são inventados. <span class="credits"></span></p>
+  </div>
 </footer>
 
 <script src="assets/app.js" defer></script>

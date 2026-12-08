@@ -1,570 +1,451 @@
-/* Tulha · hero do coado guiado por scroll, vitrine, cardápio, coar, reserva */
+/* Tulha v2 · vitrine guiada pelo scroll e partes interativas */
 (() => {
   'use strict';
-
-  // Quando o vídeo do hero existir, preencha os caminhos e o tamanho real em bytes.
-  const CONFIG = {
-    video: '',            // ex.: 'assets/hero-scrub.mp4'
-    poster: '',           // ex.: 'assets/hero-poster.jpg'
-    videoBytes: 6000000
-  };
-
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
-  function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
-  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const io = (fn, opt) => new IntersectionObserver(fn, opt);
 
-  /* ---------- pausa em aba escondida ---------- */
-  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
-
-  /* ---------- navegação sólida depois do topo ---------- */
-  const nav = $('.nav');
-  let navSolid = null;
-  function updateNav() {
-    const s = scrollY > innerHeight * 0.6;
-    if (s !== navSolid) { navSolid = s; nav.classList.toggle('solid', s); }
-  }
-  addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
-
-  /* ---------- divisão de títulos em palavras e caracteres ---------- */
-  $$('.split').forEach((el, n) => {
-    const r = rng(101 + n * 17);
-    const full = el.textContent.replace(/\s+/g, ' ').trim();
-    const sr = document.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = full;
-    const vis = document.createElement('span');
-    vis.setAttribute('aria-hidden', 'true');
-    let wi = 0;
-    const words = [];
-    [...el.childNodes].forEach(node => {
-      const isEm = node.nodeType === 1 && node.tagName === 'EM';
-      const host = isEm ? document.createElement('em') : document.createDocumentFragment();
-      const parts = node.textContent.split(/(\s+)/);
-      parts.forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { host.appendChild(document.createTextNode(' ')); return; }
-        const w = document.createElement('span');
-        w.className = 'w';
-        [...part].forEach(ch => { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; w.appendChild(c); });
-        words.push(w);
-        host.appendChild(w);
-      });
-      vis.appendChild(host);
-    });
-    words.forEach((w, i) => { w.style.setProperty('--th', (i / Math.max(1, words.length) * 0.5 + r() * 0.05).toFixed(3)); wi++; });
-    el.textContent = '';
-    el.append(sr, vis);
-  });
-
-  /* =================== HERO =================== */
-  const hero = $('#hero');
-  const stage = $('.stage');
-  const scene = $('.scene');
-  const video = $('#heroVideo');
-  const hud = $('.hud');
-  const hudVal = $('.hud-val');
-  const cue = $('.cue');
-  const ring = $('.cue .ring');
-  const bands = $$('.band').map((el, i, all) => ({
-    el, a: +el.dataset.a, b: +el.dataset.b, first: i === 0, last: i === all.length - 1,
-    ramp: el.dataset.ramp ? +el.dataset.ramp : null, op: -1, k: -1
-  }));
-
-  function heroProgress() {
-    const r = hero.getBoundingClientRect();
-    const range = hero.offsetHeight - innerHeight;
-    return range > 0 ? clamp(-r.top / range, 0, 1) : 1;
-  }
-
-  // a cena ilustrada: cada variável escrita só quando muda
-  const sceneCache = {};
-  function setVar(el, cache, name, v) {
-    const s = v.toFixed(3);
-    if (cache[name] !== s) { cache[name] = s; el.style.setProperty(name, s); }
-  }
-  function updateScene(p) {
-    setVar(scene, sceneCache, '--p', p);
-    setVar(scene, sceneCache, '--dr', smooth(p, 0.0, 0.08));
-    setVar(scene, sceneCache, '--dr-o', 1 - smooth(p, 0.07, 0.1));
-    setVar(scene, sceneCache, '--st', smooth(p, 0.06, 0.2));
-    setVar(scene, sceneCache, '--so', 1 - smooth(p, 0.86, 0.95));
-    setVar(scene, sceneCache, '--fl', smooth(p, 0.15, 0.85));
-    setVar(scene, sceneCache, '--sm', smooth(p, 0.3, 0.6));
-  }
-
-  // legendas em faixas
-  let loadK = 0;
-  function updateCaptions(p) {
-    bands.forEach(b => {
-      const f = Math.min(0.02, (b.b - b.a) / 3);
-      const inO = b.first ? 1 : smooth(p, b.a, b.a + f);
-      const outO = b.last ? 0 : smooth(p, b.b - f, b.b);
-      let op = inO * (1 - outO);
-      if (b.first) op = Math.max(op * (p <= b.b ? 1 : 0), 0) ;
-      const ramp = b.ramp || Math.min(0.025, (b.b - b.a) * 0.35);
-      let k = clamp((p - b.a) / ramp, 0, 1);
-      if (b.first) k = Math.max(k, loadK);
-      if (b.first && p > b.b) op = 0;
-      if (Math.abs(op - b.op) > 0.004 || (op === 0) !== (b.op === 0)) {
-        b.op = op; b.el.style.opacity = op.toFixed(3);
-        b.el.style.visibility = op < 0.01 ? 'hidden' : 'visible';
-      }
-      if (Math.abs(k - b.k) > 0.008 || (k === 1 && b.k !== 1)) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
-    });
-  }
-
-  // contador do coado no HUD, limitado a ~10Hz e só na mudança
-  let lastLabel = '', lastLabelAt = 0, hudOn = null;
-  function updateHud(p, now) {
-    const on = p > 0.05 && p < 0.97;
-    if (on !== hudOn) { hudOn = on; hud.classList.toggle('on', on); }
-    if (now - lastLabelAt < 100) return;
-    const secs = Math.round(p * 240);
-    const txt = Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
-    if (txt === lastLabel) return;
-    lastLabel = txt; lastLabelAt = now; hudVal.textContent = txt;
-  }
-  let cueGone = null;
-  function updateCue(p) {
-    const g = p > 0.03;
-    if (g !== cueGone) { cueGone = g; cue.classList.toggle('gone', g); }
-  }
-
-  // loop rAF que descansa
-  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true;
-  function tick(now) {
-    const dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    const k = 0.16;
-    shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
-    if (Math.abs(target - shown) < 0.0005) { shown = target; rafId = null; lastTick = 0; }
-    else rafId = requestAnimationFrame(tick);
-    if (videoReady) requestSeek(shown * video.duration);
-    updateScene(shown);
-    updateCaptions(shown);
-    updateHud(shown, now);
-    updateCue(shown);
-  }
-  function onScroll() {
-    target = heroProgress();
-    if (rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; if (heroOnScreen && scrubOn) onScroll(); }).observe(hero);
-
-  // rampa de carregamento da faixa um
-  function runLoadRamp() {
-    const t0 = performance.now();
-    const step = now => {
-      loadK = smooth(now - t0, 250, 1500);
-      if (scrubOn) updateCaptions(shown);
-      if (loadK < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  // seeks travados
-  let seekBusy = false, pendingTime = null, videoReady = false;
-  function requestSeek(t) {
-    if (!video.duration) return;
-    if (seekBusy) { pendingTime = t; return; }
-    seekBusy = true;
-    video.currentTime = t;
-  }
-  video.addEventListener('seeked', () => {
-    seekBusy = false;
-    if (pendingTime !== null) { const t = pendingTime; pendingTime = null; requestSeek(t); }
-  });
-  video.addEventListener('error', () => { seekBusy = false; pendingTime = null; if (CONFIG.video) failVideo(); });
-
-  // Blob transmitido com anel (só quando há vídeo configurado)
-  let heroInit = false;
-  function initHeroOnce() {
-    if (heroInit) return;
-    heroInit = true;
-    runLoadRamp();
-    if (!CONFIG.video) { ring.style.setProperty('--ld', 0); return; }
-    let started = false;
-    const start = () => { if (started) return; started = true; loadHeroBlob().catch(failVideo); };
-    if (CONFIG.poster) {
-      $('.poster').style.backgroundImage = `url('${CONFIG.poster}')`;
-      const img = new Image();
-      img.onload = start; img.onerror = start; img.src = CONFIG.poster;
-      setTimeout(start, 4000);
-    } else start();
-  }
-  async function loadHeroBlob() {
-    const ctrl = new AbortController();
-    let watchdog = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(CONFIG.video, { priority: 'low', signal: ctrl.signal });
-    if (!res.ok) throw new Error('video ' + res.status);
-    const total = Number(res.headers.get('Content-Length')) || CONFIG.videoBytes;
-    const reader = res.body.getReader();
-    const chunks = [];
-    let got = 0, lastRing = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => ctrl.abort(), 20000);
-      chunks.push(value);
-      got += value.length;
-      const frac = Math.min(1, got / total);
-      const now = performance.now();
-      if (now - lastRing > 100 || frac === 1) { lastRing = now; ring.style.setProperty('--ld', Math.round(126 * (1 - frac))); }
-    }
-    clearTimeout(watchdog);
-    ring.style.setProperty('--ld', 0);
-    video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-    video.load();
-    video.addEventListener('canplay', () => {
-      videoReady = true;
-      requestSeek(heroProgress() * video.duration);
-      stage.classList.add('video-ready');
-    }, { once: true });
-  }
-  function failVideo() {
-    videoReady = false;
-    stage.classList.remove('video-ready');
-    stage.classList.add('video-failed');
-    ring.style.setProperty('--ld', 0);
-  }
-
-  // os cinco portões, iguais ao CSS
-  const GATES = [
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-    '(prefers-reduced-motion: reduce)'
-  ];
-  let scrubOn = false;
-  function enableScrub() {
-    if (scrubOn) return;
-    scrubOn = true;
-    stage.classList.add('scrub-on');
-    initHeroOnce();
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll, { passive: true });
-    bands.forEach(b => { b.op = -1; b.k = -1; });
-    for (const k in sceneCache) delete sceneCache[k];
-    unpinFinalStates();
-    shown = target = heroProgress();
-    updateScene(shown); updateCaptions(shown); updateCue(shown);
-    onScroll();
-  }
-  function disableScrub() {
-    if (!scrubOn) return;
-    scrubOn = false;
-    stage.classList.remove('scrub-on');
-    removeEventListener('scroll', onScroll);
-    removeEventListener('resize', onScroll);
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    ['--p', '--dr', '--dr-o', '--st', '--so', '--fl', '--sm'].forEach(n => scene.style.removeProperty(n));
-    for (const k in sceneCache) delete sceneCache[k];
-  }
-  function applyHeroMode() {
-    if (GATES.some(q => matchMedia(q).matches)) disableScrub(); else enableScrub();
-  }
-  const MQLS = GATES.map(q => matchMedia(q));
-  MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
-
-  /* =================== ENTRADAS E CONTADORES =================== */
-  const revealIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    revealIO.unobserve(e.target);
-    setTimeout(() => e.target.classList.add('done'), 1400);
-    const n = e.target.querySelector('[data-count]');
-    if (n) countUp(n);
-  }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.reveal').forEach(el => revealIO.observe(el));
-
-  function countUp(el) {
-    const to = +el.dataset.count;
-    if (reduceMQ.matches) { el.textContent = to; return; }
-    const t0 = performance.now();
-    const step = now => {
-      const f = smooth(now - t0, 0, 1200);
-      el.textContent = Math.max(f > 0 ? 1 : 0, Math.round(to * f));
-      if (f < 1) requestAnimationFrame(step);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(step);
-  }
-
-  /* =================== VITRINE =================== */
+  /* ---------- dados ---------- */
   const COOKIES = [
-    { lote: '07', nome: 'Clássico', em: 'meio amargo', preco: 14, desc: 'Massa de manteiga tostada, chocolate 70 por cento em pedaço grande e uma pitada de flor de sal por cima.', nota: 'Crocante na borda.<br>Mole no meio.', dough: ['#e5b46d', '#c98d45', '#98622c'], chunks: ['#3a1f12'], seed: 3 },
-    { lote: '08', nome: 'Doce de leite', em: 'com flor de sal', preco: 16, desc: 'Recheado de doce de leite de Minas, que escorre quando você parte. Flor de sal para equilibrar.', nota: 'Parta no meio.<br>Com calma.', dough: ['#ebbe7c', '#cf9650', '#9e6830'], chunks: ['#f6efe2'], drizzle: '#d8933f', seed: 11 },
-    { lote: '09', nome: 'Romeu', em: 'e Julieta', preco: 17, desc: 'Goiabada cascão e queijo canastra meia cura dentro da massa. O doce mais mineiro do forno.', nota: 'Goiabada quente.<br>Queijo puxando.', dough: ['#ecc282', '#d39d58', '#a36d33'], chunks: ['#9e2a24', '#f1d9a0'], seed: 19 },
-    { lote: '10', nome: 'Café', em: 'com cacau', preco: 16, desc: 'Massa feita com o nosso café moído na hora e gotas de chocolate ao leite. Para quem quer café em dobro.', nota: 'Cheiro de coador.<br>Gosto de cacau.', dough: ['#a7703f', '#7d4b26', '#563118'], chunks: ['#c99a63', '#2a150b'], seed: 27 },
-    { lote: '11', nome: 'Pé', em: 'de moleque', preco: 15, desc: 'Amendoim torrado e rapadura caramelizada. Crocante do começo ao fim, do jeito da festa junina.', nota: 'Rapadura queimada.<br>Amendoim inteiro.', dough: ['#e2ad66', '#c48640', '#93592a'], chunks: ['#e9c58a', '#b0702f'], seed: 35 },
-    { lote: '12', nome: 'Recheado', em: 'de avelã', preco: 19, desc: 'O mais pedido da casa. Creme de avelã no meio, servido morno para o recheio continuar mole.', nota: 'O mais pedido.<br>Sempre morno.', dough: ['#e3b06a', '#c58a45', '#94602b'], chunks: ['#3a1f12'], core: '#5a3018', seed: 43 }
+    { id: 'classico', nome: 'Clássico', em: 'meio amargo', preco: 14, desc: 'Manteiga tostada, chocolate 70 por cento em pedaço grande e flor de sal.' },
+    { id: 'doce-de-leite', nome: 'Doce de leite', em: 'com flor de sal', preco: 16, desc: 'Recheado de doce de leite mineiro, que escorre quando você parte.' },
+    { id: 'romeu-julieta', nome: 'Romeu e Julieta', em: 'com canastra', preco: 17, desc: 'Goiabada cascão e queijo canastra meia cura dentro da massa.' },
+    { id: 'limao', nome: 'Limão siciliano', em: 'com chocolate branco', preco: 15, desc: 'Raspas de limão na massa e chocolate branco por cima. O mais fresco.' },
+    { id: 'cafe-cacau', nome: 'Café com cacau', em: 'café em dobro', preco: 16, desc: 'Massa com o nosso café moído na hora e gotas de chocolate ao leite.' },
+    { id: 'pe-de-moleque', nome: 'Pé de moleque', em: 'com rapadura', preco: 15, desc: 'Amendoim torrado e rapadura caramelizada, crocante do começo ao fim.' },
+    { id: 'avela', nome: 'Avelã', em: 'recheado', preco: 19, desc: 'O mais pedido. Creme de avelã no meio, servido morno.' },
+    { id: 'cocada', nome: 'Cocada', em: 'de forno', preco: 15, desc: 'Coco fresco ralado e açúcar mascavo. Tostado nas pontas.' },
+    { id: 'duplo', nome: 'Duplo', em: 'chocolate', preco: 17, desc: 'Massa de cacau com chocolate branco e meio amargo. Para os fortes.' }
+  ];
+  const HERO = COOKIES.slice(0, 4);
+  const BREAKS = [0.18, 0.34, 0.50];         /* troca de sabor no hero */
+  const STAMP = [0.74, 0.80], REVEAL = [0.80, 0.90], FINAL = [0.86, 0.97];
+
+  const MENU = [
+    { tab: 'Cafés', lote: '01', txt: 'Grão do sítio da semana, torra média, passado na hora.', dl: [['Origem', 'Sul de Minas'], ['Altitude', '1.100 m'], ['Torra', 'Toda segunda']],
+      sub: 'Todo café sai do lote da semana. Pergunte de qual sítio é.',
+      itens: [['Coado de pano', 'Xícara de 180 ml, quatro minutos no coador', 9], ['Espresso', 'Curto e encorpado', 7], ['Coado na prensa', 'Para dividir, serve duas xícaras', 16], ['Pingado', 'Coado com um dedo de leite quente', 10], ['Cappuccino da roça', 'Espresso, leite vaporizado e canela em pau', 14], ['Café gelado de cumbuca', 'Coado frio por doze horas, com rapadura', 15]] },
+    { tab: 'Da roça', lote: '02', txt: 'O que a vó punha na mesa junto do café. Feito aqui, toda manhã.', dl: [['Queijo', 'Canastra'], ['Farinha', 'Moinho de pedra'], ['Fornada', 'Das 7h']],
+      sub: 'Sai quente até acabar. Depois das 15h, pergunte o que sobrou.',
+      itens: [['Pão de queijo', 'Porção com quatro, de queijo canastra', 12], ['Broa de fubá', 'Com erva-doce, fatia generosa', 9], ['Biscoito de polvilho', 'Saquinho para beliscar com o café', 8], ['Pão na chapa', 'Com manteiga de garrafa', 11], ['Misto de forno', 'Pão de fermentação longa, presunto e canastra', 22], ['Ovos mexidos da roça', 'Com couve fininha e pão da casa', 24]] },
+    { tab: 'Bolos e tortas', lote: '03', txt: 'Bolo caseiro de massa úmida, cortado na hora. Um sabor novo por semana.', dl: [['Fatia', 'Generosa'], ['Inteiro', 'Sob encomenda'], ['Prazo', '1 dia']],
+      sub: 'Bolo inteiro sob encomenda, com um dia de antecedência.',
+      itens: [['Bolo de fubá cremoso', 'Com goiabada derretida por cima', 13], ['Bolo de laranja', 'Com calda de laranja da casa', 12], ['Bolo de chocolate', 'Com ganache de café', 15], ['Torta de banana', 'Banana caramelizada e farofa de aveia', 16], ['Pudim de doce de leite', 'Fatia, com calda de rapadura', 14]] },
+    { tab: 'Para levar', lote: '04', txt: 'Para fazer a Tulha em casa. Grão, massa e coador.', dl: [['Grão', 'Moído na hora'], ['Massa', 'Congelada'], ['Validade', '60 dias']],
+      sub: 'Peça a moagem do jeito que você passa o café em casa.',
+      itens: [['Café do lote, 250 g', 'Em grão ou moído para coador de pano', 46], ['Massa de cookie congelada', 'Seis bolinhas, é só assar 12 minutos', 58], ['Coador de pano', 'Flanela de algodão com cabo de madeira', 34], ['Caixa de 6 cookies', 'Monte a sua lá em cima nesta página', 84]] }
   ];
 
-  function cookieSVG(c) {
-    const r = rng(c.seed);
-    const pts = [];
-    const N = 28;
-    for (let i = 0; i < N; i++) {
-      const a = i / N * Math.PI * 2;
-      const rad = 92 + (r() - 0.5) * 9;
-      pts.push([Math.cos(a) * rad, Math.sin(a) * rad]);
-    }
-    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-    for (let i = 0; i < N; i++) {
-      const p0 = pts[i], p1 = pts[(i + 1) % N];
-      const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
-      d += ` Q${p0[0].toFixed(1)} ${p0[1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
-    }
-    d += 'Z';
-    const id = 'g' + c.lote;
-    let s = `<defs><radialGradient id="${id}" cx="42%" cy="38%" r="68%"><stop offset="0" stop-color="${c.dough[0]}"/><stop offset=".62" stop-color="${c.dough[1]}"/><stop offset="1" stop-color="${c.dough[2]}"/></radialGradient></defs>`;
-    s += `<path d="${d}" fill="url(#${id})"/>`;
-    // rachaduras da casquinha
-    for (let i = 0; i < 7; i++) {
-      const a = r() * Math.PI * 2, rr = 20 + r() * 55;
-      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-      const l = 14 + r() * 22, b = (r() - 0.5) * 2;
-      s += `<path d="M${(x - l / 2).toFixed(1)} ${y.toFixed(1)} q${(l / 2).toFixed(1)} ${(b * 8).toFixed(1)} ${l.toFixed(1)} ${(b * 3).toFixed(1)}" fill="none" stroke="${c.dough[2]}" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" transform="rotate(${(r() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
-    }
-    if (c.core) s += `<path d="M-30 -6c10-16 44-18 60-4 8 10-4 24-20 26-18 3-44-6-40-22z" fill="${c.core}"/><path d="M-22 -4c12-8 30-8 40 0" fill="none" stroke="#8a5434" stroke-width="2" stroke-opacity=".6"/>`;
-    if (c.drizzle) s += `<path d="M-70 -20c30 20 40-30 70-6s40 10 66-10M-60 30c24 10 46-24 72-4s30 12 48-4" fill="none" stroke="${c.drizzle}" stroke-width="7" stroke-linecap="round" opacity=".95"/>`;
-    const count = c.core ? 9 : 14;
-    for (let i = 0; i < count; i++) {
-      const a = r() * Math.PI * 2, rr = Math.sqrt(r()) * 74;
-      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
-      if (c.core && Math.abs(x) < 38 && Math.abs(y) < 26) continue;
-      const sz = 7 + r() * 9;
-      const col = c.chunks[i % c.chunks.length];
-      const p = [];
-      for (let j = 0; j < 5; j++) { const aa = j / 5 * Math.PI * 2 + r() * 0.6; const rs = sz * (0.7 + r() * 0.5); p.push(`${(x + Math.cos(aa) * rs).toFixed(1)},${(y + Math.sin(aa) * rs).toFixed(1)}`); }
-      s += `<polygon points="${p.join(' ')}" fill="${col}"/>`;
-    }
-    // brilho da borda
-    s += `<path d="${d}" fill="none" stroke="#fff3df" stroke-opacity=".12" stroke-width="3"/>`;
-    return s;
-  }
+  const SITIOS = [
+    { nome: 'Sítio Boa Vista', onde: 'Carmo de Minas', alt: '1.250 m', notas: ['Mel', 'Laranja', 'Cacau'], quem: 'Dona Lurdes e os dois filhos colhem tudo à mão.' },
+    { nome: 'Sítio Pedra Branca', onde: 'Cristina', alt: '1.100 m', notas: ['Caramelo', 'Castanha', 'Corpo alto'], quem: 'Seu Tião seca o café no terreiro de tijolo, como o pai fazia.' },
+    { nome: 'Sítio Três Águas', onde: 'Santa Rita do Sapucaí', alt: '1.050 m', notas: ['Rapadura', 'Frutas vermelhas'], quem: 'A Ana voltou da cidade para cuidar do cafezal da família.' }
+  ];
 
-  const vit = $('#vitrine');
-  const vitCookie = $('.vit-cookie');
-  const dotsWrap = $('.dots');
-  let vi = 0;
-  COOKIES.forEach((c, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-label', `${c.nome} ${c.em}`);
-    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    b.addEventListener('click', () => showCookie(i));
-    dotsWrap.appendChild(b);
+  /* ---------- portões do movimento (iguais ao CSS) ---------- */
+  const GATES = ['(max-width: 720px)', '(orientation: portrait) and (max-width: 1024px)', '(orientation: portrait) and (pointer: coarse)', '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)', '(prefers-reduced-motion: reduce)'].map(q => matchMedia(q));
+  const reduceMQ = GATES[4];
+  const isStatic = () => GATES.some(m => m.matches);
+
+  /* ---------- montagem do hero ---------- */
+  const hero = $('.hero'), stage = $('#stage'), plate = $('.plate');
+  const cks = $('.cks'), ghosts = $('.ghosts'), crumbsEl = $('.crumbs');
+  const stack = $('.fc-stack'), dotsEl = $('.fdots');
+  HERO.forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'ck';
+    d.innerHTML = `<img src="assets/img/c-${c.id}.webp" alt="" width="820" height="820"${i ? '' : ' fetchpriority="high"'} decoding="async">`;
+    cks.appendChild(d);
+    const g = document.createElement('p');
+    g.className = 'ghost'; g.textContent = c.nome;
+    ghosts.appendChild(g);
+    const f = document.createElement('div');
+    f.className = 'fc';
+    f.innerHTML = `<p class="num">0${i + 1} / 0${HERO.length}</p><h3>${c.nome} <span class="em">${c.em}</span></h3><p>${c.desc}</p><span class="pr">${brl(c.preco)}</span>`;
+    stack.appendChild(f);
+    dotsEl.appendChild(document.createElement('i'));
   });
-  // migalhas flutuando
-  const crumbs = $('.crumbs');
-  const cr = rng(7);
-  [[6, 14], [86, 10], [12, 80], [84, 76], [50, 2]].forEach(([x, y], i) => {
+  /* farelos com profundidade */
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const CR = Array.from({ length: 18 }, () => {
     const el = document.createElement('span');
-    el.className = 'crumb';
-    el.style.cssText = `left:${x}%;top:${y}%;--s:${(14 + cr() * 16).toFixed(0)}px;--r:${(cr() * 90).toFixed(0)}deg;animation-delay:${(-cr() * 7).toFixed(2)}s`;
-    crumbs.appendChild(el);
+    const depth = 0.3 + rnd() * 1.2, size = 6 + rnd() * 16 * depth;
+    el.className = 'crumb' + (rnd() < .4 ? ' choc' : '') + (depth < .55 ? ' far' : '');
+    el.style.cssText = `left:${(rnd() * 96).toFixed(1)}%;top:${(rnd() * 110).toFixed(1)}%;width:${size.toFixed(1)}px;height:${(size * (0.7 + rnd() * .4)).toFixed(1)}px`;
+    crumbsEl.appendChild(el);
+    return { el, depth, spin: (rnd() - .5) * 720 };
   });
-  new IntersectionObserver(es => vit.classList.toggle('vit-on', es[0].isIntersecting)).observe(vit);
 
-  function nextHour() {
-    const h = new Date().getHours() + 1;
-    return (h >= 8 && h <= 19) ? h : 8;
-  }
-  function fillCookie(i) {
-    const c = COOKIES[i];
-    const nx = COOKIES[(i + 1) % COOKIES.length];
-    $('.vit-name').innerHTML = `${c.nome} <em>${c.em}</em>`;
-    $('.vit-desc').textContent = c.desc;
-    $('.vit-val').textContent = c.preco;
-    $('.vit-no').textContent = String(i + 1).padStart(2, '0');
-    $('.vit-stamp').textContent = `Lote ${c.lote} · fornada das ${nextHour()}h`;
-    $('.vit-note').innerHTML = c.nota;
-    $('.vit-next').textContent = `${nx.nome} ${nx.em}`;
-    vitCookie.innerHTML = cookieSVG(c);
-    $$('button', dotsWrap).forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
-    $('.vit-live').textContent = `${c.nome} ${c.em}, ${c.preco} reais`;
-  }
-  const swapEls = ['.vit-name', '.vit-desc', '.vit-price', '.vit-no', '.vit-stamp', '.vit-note', '.vit-next'].map(s => $(s));
-  swapEls.forEach(el => el.classList.add('vit-swap'));
-  let swapping = false;
-  function showCookie(i) {
-    i = (i + COOKIES.length) % COOKIES.length;
-    if (i === vi || swapping) return;
-    vi = i;
-    if (reduceMQ.matches) { fillCookie(i); return; }
-    swapping = true;
-    swapEls.forEach(el => el.classList.add('out'));
-    vitCookie.classList.add('out');
-    setTimeout(() => {
-      fillCookie(i);
-      requestAnimationFrame(() => {
-        swapEls.forEach(el => el.classList.remove('out'));
-        vitCookie.classList.remove('out');
-        swapping = false;
+  const ckEls = $$('.ck', cks), ghostEls = $$('.ghost', ghosts), fcEls = $$('.fc', stack), dotEls = $$('i', dotsEl);
+  const tints = $$('.tint', stage), bands = $$('.band', stage);
+  const stamp = $('.stamp'), cream = $('.reveal-cream'), finalEl = $('.final'), fItems = $$('.f-item', finalEl), hint = $('.hint');
+  const nav = $('.nav');
+
+  /* palavras do título entram uma a uma */
+  bands.forEach(b => {
+    const h = $('.split', b);
+    const label = h.textContent;
+    const walk = (node, out) => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { out.appendChild(document.createTextNode(w)); return; }
+            const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; out.appendChild(s);
+          });
+        } else {
+          const c = n.cloneNode(false); out.appendChild(c); walk(n, c);
+        }
       });
-    }, 420);
-  }
-  $$('.arrow').forEach(b => b.addEventListener('click', () => showCookie(vi + +b.dataset.dir)));
-  vit.addEventListener('keydown', e => {
-    if (e.target.closest('input,textarea,select')) return;
-    if (e.key === 'ArrowRight') showCookie(vi + 1);
-    if (e.key === 'ArrowLeft') showCookie(vi - 1);
+    };
+    const frag = document.createElement('span');
+    walk(h, frag);
+    const words = $$('.w', frag);
+    words.forEach((w, i) => w.style.setProperty('--th', (i / Math.max(words.length, 1) * .45).toFixed(3)));
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = label;
+    h.replaceChildren(sr, ...frag.childNodes);
   });
-  fillCookie(0);
 
-  /* =================== CARDÁPIO: abas =================== */
-  const tabs = $$('.tabs [role="tab"]');
-  const ink = $('.tab-ink');
-  function placeInk() {
-    const t = tabs.find(x => x.getAttribute('aria-selected') === 'true');
-    if (!t) return;
-    ink.style.setProperty('--w', t.offsetWidth + 'px');
-    ink.style.setProperty('--x', t.offsetLeft + 'px');
-    ink.style.top = (t.offsetTop + t.offsetHeight - 1) + 'px';
-    ink.style.bottom = 'auto';
-  }
-  function selectTab(t, focus) {
-    tabs.forEach(x => {
-      const on = x === t;
-      x.setAttribute('aria-selected', on ? 'true' : 'false');
-      x.tabIndex = on ? 0 : -1;
-      $('#' + x.getAttribute('aria-controls')).hidden = !on;
+  /* escreve no DOM só quando o valor muda */
+  const cache = new Map();
+  const put = (el, prop, val) => {
+    let c = cache.get(el); if (!c) cache.set(el, c = {});
+    if (c[prop] === val) return;
+    c[prop] = val;
+    if (prop.startsWith('--')) el.style.setProperty(prop, val); else el.style[prop] = val;
+  };
+  const resetInline = () => {
+    cache.forEach((c, el) => Object.keys(c).forEach(p => p.startsWith('--') ? el.style.removeProperty(p) : (el.style[p] = '')));
+    cache.clear();
+    dotEls.forEach(d => d.classList.remove('on'));
+    hint.classList.remove('gone');
+  };
+
+  let W = innerWidth, H = innerHeight, CS = 440;
+  const measure = () => {
+    W = innerWidth; H = innerHeight;
+    CS = Math.round(Math.min(H * .46, W * .34, 560));
+    if (!staticMode) put(plate, '--cs', CS + 'px');
+  };
+
+  let target = 0, shown = 0, last = 0, raf = 0, staticMode = isStatic(), heroInView = true;
+  const loadT0 = performance.now();
+  const heroProgress = () => {
+    const span = hero.offsetHeight - H;
+    return span > 0 ? clamp(-hero.getBoundingClientRect().top / span, 0, 1) : 0;
+  };
+
+  function render(p, now) {
+    /* fundo e nomes fantasmas */
+    const w = [1, ...BREAKS.map(b => sstep(b - .04, b + .04, p))];
+    tints.forEach((t, i) => i && put(t, 'opacity', w[i].toFixed(3)));
+    const wt = HERO.map((_, i) => clamp(w[i] - (w[i + 1] ?? 0), 0, 1));
+    const out = 1 - sstep(STAMP[0] - .05, STAMP[0], p);
+    ghostEls.forEach((g, i) => {
+      put(g, 'opacity', (wt[i] * out).toFixed(3));
+      put(g, 'transform', `translate(calc(-50% + ${((.4 - p) * W * .3).toFixed(1)}px),-50%)`);
     });
-    if (focus) t.focus();
-    placeInk();
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', e => {
-      let j = null;
-      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-      if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-      if (e.key === 'Home') j = 0;
-      if (e.key === 'End') j = tabs.length - 1;
-      if (j !== null) { e.preventDefault(); selectTab(tabs[j], true); }
+
+    /* cookies rolando: entra pela direita, para no centro, sai pela esquerda */
+    const R = CS / 2, travel = W * .5 + CS;
+    ckEls.forEach((el, i) => {
+      const inAt = i ? BREAKS[i - 1] : -1, outAt = BREAKS[i] ?? 9;
+      const a = i ? ease(sstep(inAt - .05, inAt + .05, p)) : 1;
+      const b = ease(sstep(outAt - .05, outAt + .05, p));
+      const x = (1 - a) * travel - b * travel;
+      const vis = a > 0.001 && b < .999;
+      const rot = x / R * 57.2958 + p * 140;
+      const lift = Math.sin(Math.PI * clamp(Math.abs(x) / travel, 0, 1)) * -18;
+      put(el, 'visibility', vis ? 'visible' : 'hidden');
+      if (vis) put(el, 'transform', `translate3d(${x.toFixed(1)}px,${lift.toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg)`);
     });
+
+    /* cartão do sabor */
+    const fi = p < BREAKS[0] ? 0 : p < BREAKS[1] ? 1 : p < BREAKS[2] ? 2 : 3;
+    fcEls.forEach((f, i) => {
+      const o = wt[i] * out;
+      put(f, 'opacity', o.toFixed(3));
+      put(f, 'visibility', o > .01 ? 'visible' : 'hidden');
+      put(f, 'transform', `translateY(${((1 - wt[i]) * (i <= fi ? -18 : 18)).toFixed(1)}px)`);
+    });
+    dotEls.forEach((d, i) => d.classList.toggle('on', i === fi));
+    put(dotsEl, 'opacity', out.toFixed(3));
+
+    /* faixas de texto */
+    const loadK = clamp((now - loadT0) / 1400, 0, 1);
+    bands.forEach((b, i) => {
+      const A = +b.dataset.a, B = +b.dataset.b, span = B - A;
+      let k = clamp((p - A) / (span * .45), 0, 1);
+      if (i === 0) k = Math.max(k, loadK);
+      const o = (i === 0 ? 1 : sstep(A, A + span * .2, p)) * (1 - sstep(B - span * .2, B, p));
+      put(b, '--k', k.toFixed(3));
+      put(b, 'opacity', o.toFixed(3));
+      put(b, 'visibility', o > .01 ? 'visible' : 'hidden');
+    });
+
+    /* farelos em profundidade */
+    CR.forEach(c => put(c.el, 'transform', `translate3d(0,${(-p * H * 1.4 * c.depth).toFixed(1)}px,0) rotate(${(p * c.spin).toFixed(0)}deg)`));
+
+    /* carimbo bate no cookie */
+    const s = sstep(STAMP[0], STAMP[1], p);
+    const slam = s < .6 ? 1.9 - s / .6 * .95 : .95 + (s - .6) / .4 * .05;
+    put(stamp, 'opacity', (Math.min(1, s * 2.4) * (1 - sstep(REVEAL[1] - .02, REVEAL[1], p))).toFixed(3));
+    put(stamp, 'transform', `scale(${slam.toFixed(3)}) rotate(${(-18 + s * 18).toFixed(1)}deg)`);
+    const shake = s > .55 && s < .8 ? Math.sin(s * 90) * 4 * (1 - (s - .55) / .25) : 0;
+    put(plate, 'transform', `translate(calc(-50% + ${shake.toFixed(1)}px),-50%)`);
+
+    /* círculo creme abre a página */
+    const r = sstep(REVEAL[0], REVEAL[1], p);
+    put(cream, 'clipPath', `circle(${(r * Math.hypot(W, H) * .62).toFixed(1)}px at 50% 53%)`);
+    put(finalEl, 'visibility', p > FINAL[0] - .01 ? 'visible' : 'hidden');
+    fItems.forEach((f, i) => { const a = FINAL[0] + i * .022; put(f, '--o', sstep(a, a + .05, p).toFixed(3)); });
+
+    hint.classList.toggle('gone', p > .02);
+    if (heroInView) nav.classList.toggle('on-light', p > .86);
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (staticMode) return;
+    const dt = Math.min(64, now - (last || now - 16.667)); last = now;
+    target = heroProgress();
+    shown += (target - shown) * (1 - Math.pow(1 - .14, dt / 16.667));
+    if (Math.abs(target - shown) < 1e-4) shown = target;
+    render(shown, now);
+    if (shown !== target || now - loadT0 < 1500) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+  const kick = () => { if (!raf && !staticMode && !document.hidden) raf = requestAnimationFrame(frame); };
+
+  const applyMode = () => {
+    staticMode = isStatic();
+    if (staticMode) {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      resetInline();
+      onScroll();
+    } else {
+      measure();
+      shown = target = heroProgress();
+      kick();
+    }
+  };
+  GATES.forEach(m => m.addEventListener('change', applyMode));
+
+  /* ---------- navegação ---------- */
+  const lightSecs = $$('main section.light');
+  function onScroll() {
+    nav.classList.toggle('solid', scrollY > 40);
+    const y = 36;
+    heroInView = hero.getBoundingClientRect().bottom > y;
+    if (!heroInView || staticMode) {
+      let light = false;
+      for (const s of lightSecs) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { light = true; break; } }
+      nav.classList.toggle('on-light', light);
+    }
+    kick();
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('paused', document.hidden);
+    if (!document.hidden) { last = 0; kick(); }
   });
-  addEventListener('resize', placeInk, { passive: true });
-  if (document.fonts) document.fonts.ready.then(placeInk);
-  placeInk();
 
-  /* =================== COAR: segurar =================== */
-  const coarBox = $('.coar-box');
-  const coarArt = $('.coar-art');
-  const holdBtn = $('.hold');
-  let c = 0, holding = false, coarRaf = null, coarLast = 0, coarDone = false;
-  function coarTick(now) {
-    const dt = Math.min(64, now - (coarLast || now));
-    coarLast = now;
-    c += holding ? dt / 2400 : -dt / 3200;
-    c = clamp(c, 0, 1);
-    const s = c.toFixed(3);
-    coarArt.style.setProperty('--c', s);
-    holdBtn.style.setProperty('--c', s);
-    if (c >= 1) return finishCoar();
-    if (holding || c > 0) coarRaf = requestAnimationFrame(coarTick);
-    else { coarRaf = null; coarLast = 0; }
-  }
-  function startHold(e) {
-    if (coarDone) return;
-    if (e) e.preventDefault();
-    if (reduceMQ.matches) { c = 1; coarArt.style.setProperty('--c', 1); holdBtn.style.setProperty('--c', 1); return finishCoar(); }
-    holding = true;
-    holdBtn.classList.add('holding');
-    if (coarRaf === null) { coarLast = 0; coarRaf = requestAnimationFrame(coarTick); }
-  }
-  function endHold() { holding = false; holdBtn.classList.remove('holding'); }
-  function finishCoar() {
-    coarDone = true; holding = false; coarRaf = null;
-    holdBtn.classList.remove('holding');
-    coarBox.classList.add('done');
-    holdBtn.setAttribute('aria-disabled', 'true');
-  }
-  holdBtn.addEventListener('pointerdown', e => { holdBtn.setPointerCapture?.(e.pointerId); startHold(e); });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => holdBtn.addEventListener(ev, endHold));
-  holdBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold(e); else if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); });
-  holdBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endHold(); });
-  holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+  /* ---------- revelar ao entrar ---------- */
+  const rvObs = io(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .05 });
 
-  /* =================== SELO DA RESERVA =================== */
-  $('.res-art').innerHTML = `<svg class="seal" viewBox="0 0 400 400">
-    <defs><path id="sealPath" d="M200 200m-150 0a150 150 0 1 1 300 0a150 150 0 1 1-300 0"/></defs>
-    <circle cx="200" cy="200" r="182" fill="none" stroke="rgba(244,232,214,.35)" stroke-width="1.5"/>
-    <circle cx="200" cy="200" r="122" fill="none" stroke="rgba(244,232,214,.35)" stroke-width="1.5"/>
-    <g class="spin"><text><textPath href="#sealPath">Tulha · café da roça · safra 26 · cookie de forno ·</textPath></text></g>
-    <g transform="translate(200 200) rotate(28)"><ellipse rx="46" ry="66" fill="#4a2a17" stroke="#f4e8d6" stroke-width="3"/><path d="M-6 -60c26 30 -18 70 10 118" fill="none" stroke="#b23c26" stroke-width="5" stroke-linecap="round"/></g>
-  </svg>`;
+  /* contagem dos números */
+  const cntObs = io(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cntObs.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count;
+    if (reduceMQ.matches) return;
+    const t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / 1100, 0, 1); el.textContent = Math.round(ease(k) * to); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => cntObs.observe(el));
 
-  /* =================== FORMULÁRIO =================== */
-  const form = $('.form');
-  const ok = $('.ok');
-  const err = $('.form-err');
-  const onlyMesa = $('.only-mesa');
-  const onlyCaixa = $('.only-caixa');
-  function setMode(v) {
-    onlyMesa.hidden = v !== 'mesa';
-    onlyCaixa.hidden = v !== 'caixa';
+  /* ---------- monte sua caixa ---------- */
+  const MAX = 6, DEAL = 84;
+  const list = $('.cookies'), tray = $('.tray'), sumEl = $('.sum'), send = $('.send'), note = $('.box-note'), clearBtn = $('.clear'), dealEl = $('.box-deal');
+  const box = [];
+  COOKIES.forEach((c, i) => {
+    const li = document.createElement('li');
+    li.className = 'ck-card rv';
+    li.dataset.i = i;
+    li.innerHTML = `<div class="ck-ph"><img src="assets/img/c-${c.id}-sm.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></div>
+      <span class="qty" aria-hidden="true">0</span>
+      <h3>${c.nome}</h3><p>${c.desc}</p>
+      <div class="ck-foot"><span class="price">${brl(c.preco)}</span>
+      <button type="button" class="add" aria-label="Colocar ${c.nome} na caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+    list.appendChild(li);
+  });
+  const cards = $$('.ck-card', list);
+  for (let i = 0; i < MAX; i++) {
+    const s = document.createElement('button');
+    s.type = 'button'; s.className = 'slot'; s.setAttribute('role', 'listitem'); s.disabled = true;
+    tray.appendChild(s);
   }
-  $$('input[name="tipo"]', form).forEach(r => r.addEventListener('change', () => setMode(r.value)));
+  const slots = $$('.slot', tray);
+  const rawSum = () => box.reduce((a, i) => a + COOKIES[i].preco, 0);
+  const total = () => box.length === MAX ? Math.min(rawSum(), DEAL) : rawSum();
+  let order = null;
+  function drawBox() {
+    slots.forEach((s, k) => {
+      const i = box[k];
+      const want = i === undefined ? '' : COOKIES[i].id;
+      if (s.dataset.id !== want) {
+        s.dataset.id = want;
+        s.innerHTML = want ? `<img src="assets/img/c-${want}-sm.webp" alt="" width="360" height="360">` : '';
+      }
+      s.classList.toggle('full', !!want);
+      s.disabled = !want;
+      s.setAttribute('aria-label', want ? `Tirar ${COOKIES[i].nome} da caixa` : 'Espaço vazio');
+    });
+    cards.forEach((c, i) => {
+      const n = box.filter(x => x === i).length;
+      c.classList.toggle('has', n > 0);
+      $('.qty', c).textContent = n;
+      $('.add', c).disabled = box.length >= MAX;
+    });
+    const sum = rawSum(), t = total();
+    sumEl.textContent = brl(t);
+    send.disabled = box.length === 0;
+    clearBtn.hidden = box.length === 0;
+    dealEl.innerHTML = box.length === MAX && sum > t ? `Caixa completa: você economizou <b>${brl(sum - t)}</b>.`
+      : box.length === 0 ? `Caixa completa com 6 sai por <b>${brl(DEAL)}</b>.`
+      : `Faltam ${MAX - box.length} para fechar a caixa por <b>${brl(DEAL)}</b>.`;
+    if (order) { order.remove(); order = null; }
+  }
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.add'); if (!b || box.length >= MAX) return;
+    const i = +b.closest('.ck-card').dataset.i;
+    box.push(i);
+    drawBox();
+    note.textContent = `${COOKIES[i].nome} na caixa. ${box.length} de ${MAX}.`;
+  });
+  tray.addEventListener('click', e => {
+    const s = e.target.closest('.slot.full'); if (!s) return;
+    const k = slots.indexOf(s), i = box[k];
+    box.splice(k, 1);
+    slots.forEach(x => (x.dataset.id = '?'));
+    drawBox();
+    note.textContent = `${COOKIES[i].nome} saiu da caixa. ${box.length} de ${MAX}.`;
+    const nextSlot = slots[Math.min(k, box.length - 1)];
+    (box.length ? nextSlot : cards[i].querySelector('.add')).focus();
+  });
+  clearBtn.addEventListener('click', () => { box.length = 0; drawBox(); note.textContent = 'Caixa vazia.'; cards[0].querySelector('.add').focus(); });
+  send.addEventListener('click', () => {
+    if (!box.length) return;
+    const counts = new Map();
+    box.forEach(i => counts.set(i, (counts.get(i) || 0) + 1));
+    const lines = [...counts].map(([i, n]) => `${n}x ${COOKIES[i].nome}`).join('\n');
+    drawBox();
+    order = document.createElement('p');
+    order.className = 'order';
+    order.textContent = `${lines}\nTotal: ${brl(total())}\nPronta em uma hora, na Rua das Tulhas, 120.`;
+    send.insertAdjacentElement('afterend', order);
+    note.textContent = 'Pedido montado. A Tulha é uma marca de demonstração, então nada foi enviado.';
+  });
+  drawBox();
+
+  /* ---------- cardápio ---------- */
+  const tabs = $('.tabs'), panels = $('.panels'), ficha = $('.ficha');
+  MENU.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `tab-${i}`;
+    b.setAttribute('aria-controls', `pan-${i}`); b.textContent = m.tab;
+    tabs.appendChild(b);
+    const p = document.createElement('div');
+    p.className = 'panel'; p.id = `pan-${i}`; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.tabIndex = 0;
+    p.innerHTML = `<h3>${m.tab}</h3><p>${m.sub}</p><ul role="list">${m.itens.map(([n, d, v]) =>
+      `<li class="mi"><span class="mi-n">${n}</span><span class="mi-dots" aria-hidden="true"></span><span class="mi-p">${brl(v)}</span><span class="mi-d">${d}</span></li>`).join('')}</ul>`;
+    panels.appendChild(p);
+  });
+  const tabBtns = $$('[role=tab]', tabs), panEls = $$('.panel', panels);
+  const selectTab = (i, focus, anim = true) => {
+    tabBtns.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    panEls.forEach((p, k) => (p.hidden = k !== i));
+    const m = MENU[i];
+    $('.ficha-lote', ficha).textContent = `Lote ${m.lote}`;
+    $('.ficha-cat', ficha).textContent = m.tab;
+    $('.ficha-txt', ficha).textContent = m.txt;
+    $('.ficha-dl', ficha).innerHTML = m.dl.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+    if (anim) { ficha.classList.remove('swap'); void ficha.offsetWidth; ficha.classList.add('swap'); }
+    if (focus) tabBtns[i].focus();
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) selectTab(tabBtns.indexOf(b)); });
+  tabs.addEventListener('keydown', e => {
+    const i = tabBtns.indexOf(document.activeElement); if (i < 0) return;
+    const n = tabBtns.length;
+    const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); selectTab(to, true); }
+  });
+  selectTab(0, false, false);
+
+  /* ---------- sítios ---------- */
+  const nowSitio = Math.floor((Date.now() / 864e5 + 3) / 7) % SITIOS.length;
+  $('.sit-row').innerHTML = SITIOS.map((s, i) => `<li class="sit rv${i === nowSitio ? ' now' : ''}">
+    ${i === nowSitio ? '<span class="badge">Na xícara esta semana</span>' : ''}
+    <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(k => `<path d="M0 ${30 + k * 16 + i * 4}c60 ${-18 - i * 4} 110 ${12 + k * 2} 160 -4s100 -${14 + i * 3} 140 2"/>`).join('')}</svg>
+    <p class="alt">${s.alt} de altitude</p><h3>${s.nome}</h3><p class="where">${s.onde}, sul de Minas</p>
+    <p class="notes">${s.notas.map(n => `<span>${n}</span>`).join('')}</p><p class="who">${s.quem}</p></li>`).join('');
+
+  /* ---------- horários ---------- */
+  const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const sp = (() => {
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const g = t => parts.find(x => x.type === t).value;
+      return { d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h: +g('hour') + +g('minute') / 60 };
+    } catch { const d = new Date(); return { d: d.getDay(), h: d.getHours() + d.getMinutes() / 60 }; }
+  })();
+  $('.days').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<li${d === sp.d ? ' class="today" aria-current="date"' : ''}><b>${DIAS[d]}</b><small>7h às 20h</small></li>`).join('');
+  const nextFornada = Math.ceil(sp.h + .001);
+  $('.today-line').innerHTML = sp.h >= 7 && sp.h < 20
+    ? `Hoje é ${NOMES[sp.d]} e estamos <b>abertos até as 20h</b>.${nextFornada < 20 ? ` Próxima fornada às ${nextFornada}h.` : ''}`
+    : `Agora estamos fechados. <b>Abrimos às 7h</b>, com a primeira fornada.`;
+
+  /* ---------- reserva ---------- */
+  const form = $('#reserva'), err = $('.ferr', form), ok = $('.fok', form);
   const dia = form.elements.dia;
-  const today = new Date();
-  dia.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-
-  $$('[data-encomenda]').forEach(a => a.addEventListener('click', () => {
-    form.elements.tipo.value = 'caixa';
-    $$('input[name="tipo"]', form).forEach(r => { r.checked = r.value === 'caixa'; });
-    setMode('caixa');
-    const ck = COOKIES[vi];
-    form.elements.msg.value = `Quero na caixa: ${ck.nome} ${ck.em}.`;
-  }));
-
+  const td = new Date();
+  dia.min = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+  const formParts = () => $$('.fgrid, .ferr, button[type=submit]', form);
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const nome = form.elements.nome, fone = form.elements.fone;
-    const problems = [];
-    [nome, fone, dia].forEach(el => el.removeAttribute('aria-invalid'));
-    if (nome.value.trim().length < 2) { problems.push('seu nome'); nome.setAttribute('aria-invalid', 'true'); }
-    if (fone.value.replace(/\D/g, '').length < 10) { problems.push('um WhatsApp com DDD'); fone.setAttribute('aria-invalid', 'true'); }
-    if (!dia.value) { problems.push('o dia'); dia.setAttribute('aria-invalid', 'true'); }
-    if (problems.length) {
-      err.textContent = 'Falta ' + problems.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.';
-      form.querySelector('[aria-invalid="true"]').focus();
-      return;
-    }
+    const f = form.elements;
+    [f.nome, f.fone, f.dia].forEach(x => x.removeAttribute('aria-invalid'));
+    let bad = null, msg = '';
+    if (f.nome.value.trim().length < 2) { bad = f.nome; msg = 'Escreva seu nome para a gente anotar.'; }
+    else if (f.fone.value.replace(/\D/g, '').length < 10) { bad = f.fone; msg = 'Confira o WhatsApp, com DDD.'; }
+    else if (!f.dia.value || f.dia.value < dia.min) { bad = f.dia; msg = 'Escolha um dia de hoje em diante.'; }
+    if (bad) { err.textContent = msg; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
     err.textContent = '';
-    const first = nome.value.trim().split(/\s+/)[0];
-    const tipo = form.elements.tipo.value;
-    const [y, m, d] = dia.value.split('-');
-    $('.ok-msg').textContent = tipo === 'mesa'
-      ? `${first}, sua mesa para ${form.elements.pessoas.value} no dia ${d}/${m} está anotada. Vamos confirmar pelo WhatsApp.`
-      : `${first}, sua ${form.elements.caixa.value.split(',')[0].toLowerCase()} para o dia ${d}/${m} está anotada. Vamos confirmar pelo WhatsApp.`;
-    form.hidden = true;
-    ok.hidden = false;
-    ok.focus();
+    const quando = new Date(f.dia.value + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const pess = f.pessoas.value === '1' ? '1 pessoa' : `${f.pessoas.value} pessoas`;
+    $('.fok-m', ok).textContent = `Mesa para ${pess} na ${quando}, em nome de ${f.nome.value.trim().split(' ')[0]}. Como a Tulha é uma marca de demonstração, nenhuma mensagem vai chegar.`;
+    formParts().forEach(x => (x.hidden = true));
+    ok.hidden = false; ok.focus();
   });
-  $('.again').addEventListener('click', () => {
-    form.reset(); setMode('mesa');
-    ok.hidden = true; form.hidden = false;
-    form.elements.nome.focus();
+  $('.again', form).addEventListener('click', () => {
+    form.reset();
+    formParts().forEach(x => (x.hidden = false));
+    ok.hidden = true; form.elements.nome.focus();
   });
 
-  /* =================== MOVIMENTO REDUZIDO AO VIVO =================== */
-  function pinToFinalStates() {
-    $$('.reveal').forEach(el => el.classList.add('in', 'done'));
-    $$('[data-count]').forEach(el => { el.textContent = el.dataset.count; });
-    if (!coarDone && holding) { c = 1; finishCoar(); }
-  }
-  function unpinFinalStates() { /* entradas já disparadas ficam no estado final; nada fica preso ao scroll fora do hero */ }
-  reduceMQ.addEventListener('change', e => { if (e.matches) pinToFinalStates(); else applyHeroMode(); });
-  if (reduceMQ.matches) pinToFinalStates();
+  /* ---------- créditos ---------- */
+  $('.credits').textContent = 'Os cookies são ilustrações feitas em código.';
 
-  applyHeroMode();
+  /* ---------- início ---------- */
+  $$('.rv').forEach(el => rvObs.observe(el));
+  measure();
+  applyMode();
 })();
