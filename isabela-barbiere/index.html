@@ -609,9 +609,9 @@ const TECHS = [
   { id:'Fio a Fio', tag:'Natural', desc:'Um fio sintético em cada cílio seu. Parece rímel, só que acorda pronto. O mais natural de todos.', fan:1, n:44, len:[60,96], spread:0, w:3 },
   { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:30, len:[66,104], w:1.9 },
   { id:'Egípcio', tag:'Volume marcado', desc:'Fios em formato de W, com textura e volume bem desenhados. Para quem gosta de olhar marcante.', fan:3, n:40, len:[64,106], spread:16, w:2 },
-  { id:'Fox', tag:'Olhar alongado', desc:'Fios em formato de M, com uma base e cinco pontas, mais longos no canto de fora. Puxam o olhar para cima: efeito raposa, elegante e marcante.', shape:'m', n:26, len:[44,136], w:1.3, lift:1 },
+  { id:'Fox', tag:'Olhar alongado', desc:'Fios M 5D: uma base só que se abre em cinco pontas, mais longos no canto de fora. Puxam o olhar para cima: efeito raposa, elegante e marcante.', shape:'m', n:26, len:[48,136], w:1.15, lift:1 },
   { id:'5D', tag:'Volume intenso', desc:'Leques de cinco fios bem finos. Volume escuro e denso, com a leveza de fios ultrafinos.', fan:5, n:38, len:[64,108], spread:22, w:1.4 },
-  { id:'Efeito Suave', tag:'Discreto', desc:'Fios em formato de U: uma base com duas pontas macias. Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', shape:'u', n:32, len:[48,78], w:1.6, soft:1 },
+  { id:'Efeito Suave', tag:'Discreto', desc:'Fios em formato de U: uma base só que se divide em duas pontas macias. Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', shape:'u', n:30, len:[52,82], w:1.1, soft:1 },
   { id:'Wispy', tag:'Tendência', desc:'Base cheia com pontas mais longas espaçadas. Efeito despenteado, moderno e com movimento.', fan:3, n:40, len:[56,90], spread:14, w:1.8, spike:1 }
 ];
 
@@ -642,17 +642,30 @@ function lashGeometry(t, seed){
           strands.push(`M${f(bx)} ${f(by)} L${f(Fx)} ${f(Fy)} Q${f(cx)} ${f(cy)} ${f(tx)} ${f(ty)}`);
         });
       } else {
-        const offs = t.shape === 'u' ? [-1, 1] : [-1, -0.5, 0, 0.5, 1];
-        const lens = t.shape === 'u' ? [1, 1] : [1, 0.84, 0.72, 0.84, 1];   // contorno do M: pontas de fora altas, meio mais baixo
-        const w = len * (t.shape === 'u' ? 0.12 : 0.17);
-        offs.forEach((s, k) => {
-          const L2 = len * lens[k];
-          const ex = bx + Nx * s * w, ey = by + Ny * s * w;                 // onde a perna sobe
-          const tx = ex + Dx * L2, ty = ey + Dy * L2;
-          const c1x = bx + Nx * s * w * 0.9, c1y = by + Ny * s * w * 0.9;   // sai da base de lado
-          const c2x = ex + Dx * L2 * 0.28, c2y = ey + Dy * L2 * 0.28;       // e curva para cima
-          strands.push(s === 0 ? `M${f(bx)} ${f(by)} L${f(tx)} ${f(ty)}` : `M${f(bx)} ${f(by)} C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(tx)} ${f(ty)}`);
-        });
+        // haste grossa e curta, e do topo dela saem as pontas
+        const sl = len * (t.shape === 'u' ? 0.17 : 0.15);
+        const Sx = bx + Dx * sl, Sy = by + Dy * sl, L = len - sl;
+        strands.push({ d: `M${f(bx)} ${f(by)} L${f(Sx)} ${f(Sy)}`, w: t.w * 2.6 });
+        const P = (o, k) => [Sx + Dx * L * k + Nx * o, Sy + Dy * L * k + Ny * o];
+        const leg = (o1, o2, o3, kT) => {   // sai do ponto da haste, abre para fora e sobe
+          const [ax, ay] = P(o1, 0.22), [cx, cy] = P(o2, 0.55), [tx, ty] = P(o3, kT);
+          return `M${f(Sx)} ${f(Sy)} C${f(ax)} ${f(ay)} ${f(cx)} ${f(cy)} ${f(tx)} ${f(ty)}`;
+        };
+        if (t.shape === 'u') {
+          // U: duas pernas paralelas, cada uma com dois fios colados
+          const W = len * 0.1, g = Math.max(1.6, len * 0.02);
+          [-1, 1].forEach(s => [0, 1].forEach(q => {
+            const o = s * (W + q * g);
+            strands.push(leg(o * 0.8, o, o, 1 - q * 0.02));
+          }));
+        } else {
+          // M 5D: cinco pontas em leque, mais abertas no topo
+          const W = len * 0.15;
+          [-1, -0.5, 0, 0.5, 1].forEach((s, k) => {
+            const o = s * W;
+            strands.push(leg(o * 0.55, o * 0.95, o * 1.1, 1 - k * 0.015));
+          });
+        }
       }
       out.push({ u, x: p.x, y: p.y, strands });
       continue;
@@ -677,11 +690,12 @@ function renderLashes(g, t, seed, delayed){
   const geo = lashGeometry(t, seed); const groups = [];
   geo.forEach((l, i) => {
     const gg = document.createElementNS(NS, 'g');
-    l.strands.forEach(d => {
+    l.strands.forEach(s => {
+      const d = typeof s === 'string' ? s : s.d;
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', d); p.setAttribute('pathLength', '1');
       p.setAttribute('class', 'lash' + (t.soft ? ' soft' : ''));
-      p.setAttribute('stroke-width', t.w);
+      p.setAttribute('stroke-width', typeof s === 'string' ? t.w : s.w);
       if (delayed) p.style.setProperty('--d', (i * 0.012).toFixed(3) + 's');
       gg.appendChild(p);
     });
