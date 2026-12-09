@@ -607,11 +607,11 @@ function lidPoint(t){
 /* ===== as sete técnicas ===== */
 const TECHS = [
   { id:'Fio a Fio', tag:'Natural', desc:'Um fio sintético em cada cílio seu. Parece rímel, só que acorda pronto. O mais natural de todos.', fan:1, n:44, len:[60,96], spread:0, w:3 },
-  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y que dão mais volume sem pesar. Preenchido, macio e ainda natural.', fan:2, n:44, len:[62,100], spread:10, w:2.3 },
+  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:30, len:[66,104], w:1.9 },
   { id:'Egípcio', tag:'Volume marcado', desc:'Fios em formato de W, com textura e volume bem desenhados. Para quem gosta de olhar marcante.', fan:3, n:40, len:[64,106], spread:16, w:2 },
-  { id:'Fox', tag:'Olhar alongado', desc:'Fios mais longos e erguidos no canto de fora, que puxam o olhar para cima. Efeito raposa, elegante e marcante.', fan:2, n:44, len:[40,132], spread:9, w:2.2, lift:1 },
+  { id:'Fox', tag:'Olhar alongado', desc:'Fios em formato de M, com uma base e cinco pontas, mais longos no canto de fora. Puxam o olhar para cima: efeito raposa, elegante e marcante.', shape:'m', n:26, len:[44,136], w:1.3, lift:1 },
   { id:'5D', tag:'Volume intenso', desc:'Leques de cinco fios bem finos. Volume escuro e denso, com a leveza de fios ultrafinos.', fan:5, n:38, len:[64,108], spread:22, w:1.4 },
-  { id:'Efeito Suave', tag:'Discreto', desc:'Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', fan:2, n:38, len:[46,76], spread:8, w:1.7, soft:1 },
+  { id:'Efeito Suave', tag:'Discreto', desc:'Fios em formato de U: uma base com duas pontas macias. Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', shape:'u', n:32, len:[48,78], w:1.6, soft:1 },
   { id:'Wispy', tag:'Tendência', desc:'Base cheia com pontas mais longas espaçadas. Efeito despenteado, moderno e com movimento.', fan:3, n:40, len:[56,90], spread:14, w:1.8, spike:1 }
 ];
 
@@ -627,6 +627,36 @@ function lashGeometry(t, seed){
     len *= 0.94 + r() * 0.12;
     const outward = (u - 0.42) * (t.lift ? 1.15 : 0.75);   // fios do canto de fora puxam para fora
     const strands = [];
+    if (t.shape) {
+      // fios prontos de base única: Y (brasileiro), U (efeito suave), M (fox)
+      const a0 = Math.atan2(-p.ny, -p.nx) + outward + (r() - 0.5) * 0.04;
+      const Dx = Math.cos(a0), Dy = Math.sin(a0), Nx = -Dy, Ny = Dx;
+      const f = v => v.toFixed(1);
+      const bx = p.x, by = p.y;
+      if (t.shape === 'y') {
+        const Fx = bx + Dx * len * 0.36, Fy = by + Dy * len * 0.36;      // a haste até a bifurcação
+        [-1, 1].forEach(s => {
+          const a = a0 + s * 0.12, L2 = len * 0.64;
+          const tx = Fx + Math.cos(a) * L2, ty = Fy + Math.sin(a) * L2;
+          const cx = Fx + Dx * L2 * 0.4 + Nx * s * L2 * 0.03, cy = Fy + Dy * L2 * 0.4 + Ny * s * L2 * 0.03;
+          strands.push(`M${f(bx)} ${f(by)} L${f(Fx)} ${f(Fy)} Q${f(cx)} ${f(cy)} ${f(tx)} ${f(ty)}`);
+        });
+      } else {
+        const offs = t.shape === 'u' ? [-1, 1] : [-1, -0.5, 0, 0.5, 1];
+        const lens = t.shape === 'u' ? [1, 1] : [1, 0.84, 0.72, 0.84, 1];   // contorno do M: pontas de fora altas, meio mais baixo
+        const w = len * (t.shape === 'u' ? 0.12 : 0.17);
+        offs.forEach((s, k) => {
+          const L2 = len * lens[k];
+          const ex = bx + Nx * s * w, ey = by + Ny * s * w;                 // onde a perna sobe
+          const tx = ex + Dx * L2, ty = ey + Dy * L2;
+          const c1x = bx + Nx * s * w * 0.9, c1y = by + Ny * s * w * 0.9;   // sai da base de lado
+          const c2x = ex + Dx * L2 * 0.28, c2y = ey + Dy * L2 * 0.28;       // e curva para cima
+          strands.push(s === 0 ? `M${f(bx)} ${f(by)} L${f(tx)} ${f(ty)}` : `M${f(bx)} ${f(by)} C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(tx)} ${f(ty)}`);
+        });
+      }
+      out.push({ u, x: p.x, y: p.y, strands });
+      continue;
+    }
     for (let j = 0; j < t.fan; j++) {
       const off = t.fan === 1 ? 0 : (j / (t.fan - 1) - 0.5);
       const ang = Math.atan2(-p.ny, -p.nx) + outward + off * (t.spread * Math.PI / 180) + (r() - 0.5) * 0.05;   // fios para cima
