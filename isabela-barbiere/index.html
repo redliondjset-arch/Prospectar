@@ -96,43 +96,39 @@ button,input,select,textarea{font:inherit;color:inherit}
 .place{display:flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--text-secondary)}
 .place svg{width:14px;height:14px;color:var(--accent)}
 
-.visual{position:relative;height:100%}
-.arch{position:absolute;left:50%;bottom:0;opacity:0;width:min(34vw,52vh,460px);aspect-ratio:3/4.3;transform:translateX(-50%);border-radius:999px 999px 0 0;overflow:hidden;background:#DCDDD9}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.curtain{position:absolute;inset:-1px;background:var(--canvas);will-change:transform}
-.arch-line{position:absolute;left:50%;bottom:0;width:calc(min(34vw,52vh,460px) + 28px);aspect-ratio:3/4.3;transform:translateX(-50%);overflow:visible;pointer-events:none}
-.arch-line path{fill:none;stroke:var(--accent);stroke-width:.24;stroke-dasharray:1;stroke-dashoffset:1}
-.eye{position:absolute;left:4%;width:92%;top:50%;margin-top:-18.63%;overflow:visible;transform-origin:0 0;will-change:transform}
-.eye .lid{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.eye .lash{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.eye .map{opacity:0}
-.eye .map text{font-family:var(--mono);font-size:19px;fill:var(--accent);text-anchor:middle}
-.eye .map line{stroke:var(--accent);stroke-width:1.2}
-.eye .map .tick{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*10px));transform-box:fill-box}
-.eye-slot{position:absolute;left:14%;width:72%;top:2%;aspect-ratio:1000/405;pointer-events:none}
-.hud{position:absolute;right:4%;top:14%;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--text-secondary);background:rgba(238,240,232,.7);border:1px solid rgba(127,141,121,.35);border-radius:10px;padding:8px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.hud b{font-weight:400;color:var(--accent)}
+.visual{position:relative;height:100%;display:grid;place-items:center}
+.mono-wrap{position:relative;width:min(36vw,52vh,480px);aspect-ratio:660/700;margin-top:-6vh}
+.mono-wrap svg{width:100%;height:100%;overflow:visible}
+.mono .ghost{fill:none;stroke:var(--accent-muted);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.mono .ink{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mono .dot{fill:var(--accent);opacity:0}
+.mono-name{position:absolute;left:50%;top:100%;margin-top:4vh;transform:translateX(-50%);text-align:center;white-space:nowrap;opacity:0}
+.mono-name b{display:block;font-family:var(--body);font-weight:400;font-size:clamp(1rem,1.6vw,1.45rem);letter-spacing:.34em;padding-left:.34em;color:var(--text-primary)}
+.mono-name span{display:block;margin-top:8px;font-family:var(--body);font-weight:400;font-size:clamp(.64rem,.85vw,.78rem);letter-spacing:.9em;padding-left:.9em;color:var(--accent)}
+.static-draw .mono .ink{transition:stroke-dashoffset 2.4s var(--ease-io)}
+.static-draw .mono #inkB{transition-delay:.7s;transition-duration:2.8s}
+.static-draw .mono .dot{transition:opacity .6s var(--ease-out) 1.6s}
+.static-draw .mono-name{transition:opacity 1s var(--ease-out) 2.6s}
+.static-draw.drawn .mono .ink{stroke-dashoffset:0}
+.static-draw.drawn .mono .dot,.static-draw.drawn .mono-name{opacity:1}
 .cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary);pointer-events:none}
 .cue i{display:block;width:1px;height:42px;background:linear-gradient(var(--accent),rgba(86,112,78,0));transform-origin:top;animation:cue 2.4s var(--ease-io) -1s infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 .static-copy{display:none}
-@media (max-height:560px){.hud,.cue{display:none}}
+@media (max-height:560px){.cue{display:none}}
 
 /* hero estático: os cinco portões, idênticos aos do JS */
 @media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
   .hero{height:auto}
   .stage{position:relative;height:auto;display:flex;flex-direction:column-reverse;gap:28px;padding:calc(var(--nav-h) + 12px) 20px 56px;overflow:visible}
-  .bands,.hud,.cue{display:none}
+  .bands,.cue{display:none}
   .static-copy{display:block;text-align:left}
   .static-copy h1{max-width:13ch;font-size:clamp(2.5rem,9vw,4rem)}
-  .visual{height:auto;display:flex;flex-direction:column;align-items:center;padding-top:6vw}
-  .eye-slot{display:none}
-  .eye{position:relative;left:auto;top:auto;margin:0 0 -6%;width:min(96%,560px);transform:none!important;z-index:2;order:-1}
-  .arch,.arch-line{position:relative;left:auto;bottom:auto;transform:none;width:min(62vw,340px)}
-  .arch-line{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(62vw,340px) + 24px)}
-  .arch-line path{stroke-dashoffset:0}
-  .curtain{display:none}
-  .arch{opacity:1!important}
+  .visual{height:auto;padding:4vh 0 9vh}
+  .mono-wrap{width:min(52vw,250px);margin-top:0}
+  .mono-name{margin-top:3vh}
+  .mono-name b{font-size:.95rem}
+  .mono-name span{font-size:.6rem}
 }
 
 /* ===== seções ===== */
@@ -158,6 +154,15 @@ h2.title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.4vw
 .about blockquote em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
 .about blockquote em path{fill:none;stroke:var(--accent-muted);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease-out) .5s}
 .reveal.in blockquote em path{stroke-dashoffset:0}
+.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.about-photo{position:relative;justify-self:center;width:min(100%,400px);margin:0}
+.about-photo .arch{position:relative;width:100%;aspect-ratio:3/4.1;border-radius:999px 999px 0 0;overflow:hidden;background:#DCDDD9}
+.about-photo .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.about-photo svg{position:absolute;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 14px);overflow:visible;pointer-events:none}
+.about-photo svg path{fill:none;stroke:var(--accent);stroke-width:.24;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease-io) .3s}
+.reveal.in .about-photo svg path{stroke-dashoffset:0}
+.about blockquote{margin-top:18px}
+.about .txt{margin-top:30px}
 .about .txt p+p{margin-top:16px}
 .about .txt p{color:var(--text-secondary);max-width:46ch}
 .sign{display:flex;align-items:center;gap:16px;margin-top:32px}
@@ -305,7 +310,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
   html{scroll-behavior:auto}
   .reveal .part{opacity:1;transform:none}
-  .about blockquote em path,.steps .thread path,.tech-eye .lash{stroke-dashoffset:0}
+  .about blockquote em path,.about-photo svg path,.steps .thread path,.tech-eye .lash{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -351,7 +356,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
 
     <div class="static-copy">
-      <div class="kicker">Isabela Barbiere · Lash Designer</div>
       <h1>Um olhar desenhado fio a fio.</h1>
       <p>Extensão de cílios em Vila Velha, feita com calma e pensada para o formato do seu olho.</p>
       <div class="row">
@@ -362,31 +366,38 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
 
     <div class="visual" id="visual" aria-hidden="true">
-      <svg class="arch-line" viewBox="0 0 100 143" preserveAspectRatio="none"><path pathLength="1" d="M0 143 V50 A50 50 0 0 1 100 50 V143"/></svg>
-      <div class="arch"><img src="assets/isabela.jpg" alt="" width="671" height="1192" fetchpriority="high"><div class="curtain" id="curtain"></div></div>
-      <div class="eye-slot" id="eyeSlot"></div>
-      <svg class="eye" id="eye" viewBox="0 0 1000 405">
-        <g class="map" id="map"></g>
-        <path class="lid" id="lid" pathLength="1" d="M70 150 Q 480 330 930 120"/>
-        <g id="heroLashes"></g>
-      </svg>
-      <div class="hud" id="hud">fio <b id="hudN">00</b> de <span id="hudT">00</span></div>
+      <div class="mono-wrap" id="monoWrap">
+        <svg class="mono" viewBox="420 230 660 700">
+          <g class="ghosts">
+            <path class="ghost" d="M632 626 C600 618 540 640 505 600 C455 545 500 450 600 370 C680 305 760 280 790 300 C815 318 800 380 790 430 C760 570 700 720 668 858"/>
+            <path class="ghost" d="M648 705 C620 670 575 640 582 590 C592 520 700 455 800 420 C880 392 960 385 975 410 C990 440 900 520 815 585 C900 590 1030 620 1030 700 C1030 800 920 870 780 890 C650 905 520 880 512 830 C505 780 600 735 700 712 C780 695 860 700 890 717"/>
+          </g>
+          <path class="ink" id="inkI" pathLength="1" d="M632 626 C600 618 540 640 505 600 C455 545 500 450 600 370 C680 305 760 280 790 300 C815 318 800 380 790 430 C760 570 700 720 668 858"/>
+          <path class="ink" id="inkB" pathLength="1" d="M648 705 C620 670 575 640 582 590 C592 520 700 455 800 420 C880 392 960 385 975 410 C990 440 900 520 815 585 C900 590 1030 620 1030 700 C1030 800 920 870 780 890 C650 905 520 880 512 830 C505 780 600 735 700 712 C780 695 860 700 890 717"/>
+          <circle class="dot" id="dot" cx="793" cy="262" r="11"/>
+        </svg>
+        <div class="mono-name" id="monoName"><b>ISABELA BARBIERE</b><span>LASH DESIGNER</span></div>
+      </div>
     </div>
-    <div class="cue" id="cue" aria-hidden="true"><span>Role para desenhar os fios</span><i></i></div>
+    <div class="cue" id="cue" aria-hidden="true"><span>Role para desenhar</span><i></i></div>
   </div>
 </section>
 
 <section class="block reveal" id="sobre" aria-labelledby="sobre-t">
   <img class="mono-wm" src="assets/monograma.png" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap about">
+    <figure class="about-photo part">
+      <svg viewBox="0 0 100 143" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 143 V50 A50 50 0 0 1 100 50 V143"/></svg>
+      <div class="arch"><img src="assets/isabela.jpg" alt="Isabela Barbiere, lash designer, de blazer preto" width="671" height="1192" loading="lazy"></div>
+    </figure>
     <div class="part">
       <div class="kicker" id="sobre-t">Quem desenha</div>
-      <blockquote style="margin-top:20px">Eu não colo cílios prontos. Eu <em>desenho<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 30 2, 70 2, 98 6"/></svg></em> o seu olhar.</blockquote>
-    </div>
-    <div class="txt part">
+      <blockquote>Eu não colo cílios prontos. Eu <em>desenho<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 30 2, 70 2, 98 6"/></svg></em> o seu olhar.</blockquote>
+      <div class="txt">
       <p>Sou a Isabela. Atendo no Maison Reis Studio, na Glória, em Vila Velha. Cada atendimento começa olhando para você: o formato do olho, a direção dos seus fios e o quanto eles aguentam.</p>
       <p>Só depois escolho comprimento, curvatura e espessura. Assim o resultado fica com a sua cara, confortável no dia a dia e bonito até a próxima manutenção.</p>
       <div class="sign"><img src="assets/monograma.png" alt="" loading="lazy"><div><span>Isabela Barbiere</span><small>LASH DESIGNER</small></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -574,7 +585,6 @@ const TECHS = [
   { id:'Efeito Suave', tag:'Discreto', desc:'Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', fan:2, n:38, len:[46,76], spread:8, w:1.7, soft:1 },
   { id:'Wispy', tag:'Tendência', desc:'Base cheia com pontas mais longas espaçadas. Efeito despenteado, moderno e com movimento.', fan:3, n:40, len:[56,90], spread:14, w:1.8, spike:1 }
 ];
-const HERO = { fan:2, n:64, len:[58,112], spread:9, w:2.1 };
 
 function lashGeometry(t, seed){
   const r = rng(seed); const out = [];
@@ -621,32 +631,13 @@ function renderLashes(g, t, seed, delayed){
   return { geo, groups };
 }
 
-/* ===== hero ===== */
+/* ===== hero: o IB se desenha a traço ===== */
 const hero = document.getElementById('topo');
-const stage = document.getElementById('stage');
-const eye = document.getElementById('eye');
-const lid = document.getElementById('lid');
-const map = document.getElementById('map');
-const curtain = document.getElementById('curtain');
-const arch = document.querySelector('.arch');
-let lastArch = -1;
-const archLine = document.querySelector('.arch-line path');
-const hud = document.getElementById('hud'), hudN = document.getElementById('hudN');
+const inkI = document.getElementById('inkI'), inkB = document.getElementById('inkB');
+const dot = document.getElementById('dot'), monoName = document.getElementById('monoName');
+const monoWrap = document.getElementById('monoWrap');
 const cue = document.getElementById('cue');
-const heroL = renderLashes(document.getElementById('heroLashes'), HERO, 7, false);
-document.getElementById('hudT').textContent = HERO.n;
 
-// régua do mapeamento: 7 marcas com os milímetros
-const MM = [8, 9, 10, 11, 12, 12, 11];
-MM.forEach((mm, i) => {
-  const u = 0.1 + 0.8 * (i / (MM.length - 1)); const p = lidPoint(u);
-  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tick');
-  g.style.setProperty('--th', (i / MM.length * 0.5).toFixed(3));
-  const ln = document.createElementNS(NS, 'line');
-  ln.setAttribute('x1', p.x); ln.setAttribute('x2', p.x); ln.setAttribute('y1', p.y - 18); ln.setAttribute('y2', p.y - 46);
-  const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', p.x); tx.setAttribute('y', p.y - 58); tx.textContent = mm;
-  g.append(ln, tx); map.appendChild(g);
-});
 
 // divisão do texto em palavras e caracteres, com semente
 document.querySelectorAll('[data-split]').forEach((el, n) => {
@@ -677,16 +668,7 @@ const bands = [...document.querySelectorAll('.band')].map((el, i, arr) => ({
 }));
 
 let loadK = 0; const loadStart = performance.now();
-let geomEye = { dx: 0, dy: 0, s: 1 };
-function measureEye(){
-  eye.style.transform = 'none';
-  const e = eye.getBoundingClientRect(), s = document.getElementById('eyeSlot').getBoundingClientRect();
-  geomEye = { dx: s.left - e.left, dy: s.top - e.top, s: e.width ? s.width / e.width : 1 };
-  lastEyeQ = -1;
-}
-
-let lastLid = -1, lastMap = -1, lastMapK = -1, lastEyeQ = -1, lastCur = -1, lastHud = -1, lastCue = -1;
-let lastLabel = '', lastLabelAt = 0;
+let lastI = -1, lastB = -1, lastDot = -1, lastName = -1, lastCue = -1;
 function setVal(cache, v, fn){ if (Math.abs(cache - v) > 0.004 || (v === 0 && cache !== 0) || (v === 1 && cache !== 1)) { fn(v); return v; } return cache; }
 
 function render(p, now){
@@ -703,37 +685,13 @@ function render(p, now){
     const on = op > 0.5;
     if (on !== b.on) { b.on = on; b.el.classList.toggle('on', on); }
   });
-  // pálpebra: desenhada no carregamento
-  lastLid = setVal(lastLid, loadK, v => lid.style.strokeDashoffset = (1 - v).toFixed(3));
-  // fios, um a um
-  const pl = clamp((p - 0.015) / 0.56, 0, 1);
-  const N = heroL.groups.length; let drawn = 0;
-  heroL.groups.forEach((g, i) => {
-    const si = i / N * 0.86;
-    let k = clamp((pl - si) / 0.14, 0, 1);
-    k = Math.round(k * 50) / 50;
-    if (k > 0.5) drawn++;
-    if (k !== g.k) { g.k = k; const off = (1 - k).toFixed(2); g.paths.forEach(pp => pp.style.strokeDashoffset = off); }
-  });
-  // contador do HUD a ~10Hz
-  const label = String(drawn).padStart(2, '0');
-  if (label !== lastLabel && now - lastLabelAt > 100) { lastLabel = label; lastLabelAt = now; hudN.textContent = label; }
-  // régua do mapeamento
-  const m = smoothstep(p, 0.28, 0.36) * (1 - smoothstep(p, 0.6, 0.67));
-  lastMap = setVal(lastMap, m, v => map.style.opacity = v.toFixed(3));
-  const mk = clamp((p - 0.3) / 0.12, 0, 1);
-  lastMapK = setVal(lastMapK, mk, v => map.style.setProperty('--k', v.toFixed(3)));
-  // assentamento: o olho sobe para o topo, a cortina desce e revela a Isabela
-  const q = smoothstep(p, 0.6, 0.9);
-  if (Math.abs(q - lastEyeQ) > 0.002 || (q === 1 && lastEyeQ !== 1) || (q === 0 && lastEyeQ !== 0)) {
-    lastEyeQ = q;
-    const s = 1 + (geomEye.s - 1) * q;
-    eye.style.transform = `translate(${(geomEye.dx * q).toFixed(1)}px,${(geomEye.dy * q).toFixed(1)}px) scale(${s.toFixed(4)})`;
-  }
-  const c = smoothstep(p, 0.64, 0.94);
-  lastCur = setVal(lastCur, c, v => { curtain.style.transform = `translateY(${(v * 101).toFixed(2)}%)`; archLine.style.strokeDashoffset = (1 - v).toFixed(3); });
-  lastArch = setVal(lastArch, smoothstep(p, 0.6, 0.66), v => arch.style.opacity = v.toFixed(3));
-  lastHud = setVal(lastHud, 1 - smoothstep(p, 0.56, 0.64), v => hud.style.opacity = v.toFixed(3));
+  // o I desenha primeiro, o B entra por cima, o ponto pousa, o nome aparece
+  const kI = Math.max(smoothstep(p, 0.0, 0.30), loadK * 0.18);
+  const kB = smoothstep(p, 0.16, 0.56);
+  lastI = setVal(lastI, kI, v => inkI.style.strokeDashoffset = (1 - v).toFixed(4));
+  lastB = setVal(lastB, kB, v => inkB.style.strokeDashoffset = (1 - v).toFixed(4));
+  lastDot = setVal(lastDot, smoothstep(p, 0.28, 0.34), v => dot.style.opacity = v.toFixed(2));
+  lastName = setVal(lastName, smoothstep(p, 0.62, 0.78), v => { monoName.style.opacity = v.toFixed(3); monoName.style.transform = `translate(-50%,${((1 - v) * 12).toFixed(1)}px)`; });
   lastCue = setVal(lastCue, (1 - smoothstep(p, 0.005, 0.05)) * loadK, v => cue.style.opacity = v.toFixed(3));
 }
 
@@ -769,18 +727,17 @@ const GATES = [
 ];
 let scrubOn = false;
 function pinHeroFinal(){
-  heroL.groups.forEach(g => { g.k = 1; g.paths.forEach(pp => pp.style.strokeDashoffset = '0'); });
-  lid.style.strokeDashoffset = '0'; eye.style.transform = ''; map.style.opacity = '0';
-  curtain.style.transform = ''; arch.style.opacity = ''; archLine.style.strokeDashoffset = '';
+  [inkI, inkB, dot, monoName].forEach(el => el.removeAttribute('style'));
+  monoWrap.classList.add('static-draw');
+  requestAnimationFrame(() => requestAnimationFrame(() => monoWrap.classList.add('drawn')));
 }
 function enableScrub(){
   if (scrubOn) return; scrubOn = true;
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onResize);
+  monoWrap.classList.remove('static-draw', 'drawn');
   bands.forEach(b => { b.op = -1; b.k = -1; b.on = null; });
-  heroL.groups.forEach(g => g.k = -1);
-  lastArch = lastLid = lastMap = lastMapK = lastEyeQ = lastCur = lastHud = lastCue = -1;
-  measureEye();
+  lastI = lastB = lastDot = lastName = lastCue = -1;
   target = shown = heroProgress();
   rafId = rafId || requestAnimationFrame(tick);
 }
@@ -791,12 +748,11 @@ function disableScrub(){
   if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   pinHeroFinal();
 }
-let rzT; function onResize(){ clearTimeout(rzT); rzT = setTimeout(() => { measureEye(); onScroll(); }, 120); }
+function onResize(){ onScroll(); }
 function applyHeroMode(){ GATES.some(q => matchMedia(q).matches) ? disableScrub() : enableScrub(); }
 const MQLS = GATES.map(q => matchMedia(q));
 MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
 applyHeroMode();
-if (document.fonts) document.fonts.ready.then(() => { if (scrubOn) { measureEye(); onScroll(); } });
 
 /* ===== navegação sólida ===== */
 const nav = document.getElementById('nav'); let navSolid = null;
