@@ -607,7 +607,7 @@ function lidPoint(t){
 /* ===== as sete técnicas ===== */
 const TECHS = [
   { id:'Fio a Fio', tag:'Natural', desc:'Um fio sintético em cada cílio seu. Parece rímel, só que acorda pronto. O mais natural de todos.', fan:1, n:44, len:[60,96], spread:0, w:3 },
-  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas, cada uma com dois fios. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:18, len:[68,106], w:1.1 },
+  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas, cada uma com dois fios. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:30, len:[68,106], w:1.1 },
   { id:'Egípcio', tag:'Volume marcado', desc:'Fios em formato de W, com textura e volume bem desenhados. Para quem gosta de olhar marcante.', fan:3, n:40, len:[64,106], spread:16, w:2 },
   { id:'Fox', tag:'Olhar alongado', desc:'Fios M 5D: uma base só que se abre em cinco pontas, mais longos no canto de fora. Puxam o olhar para cima: efeito raposa, elegante e marcante.', shape:'m', n:26, len:[48,136], w:1.15, lift:1 },
   { id:'5D', tag:'Volume intenso', desc:'Leques de cinco fios bem finos. Volume escuro e denso, com a leveza de fios ultrafinos.', fan:5, n:38, len:[64,108], spread:22, w:1.4 },
@@ -645,7 +645,7 @@ function lashGeometry(t, seed){
         };
         if (t.shape === 'y') {
           // brasileiro: abre logo num V largo, cada perna com dois fios colados
-          const W = len * 0.15, g = Math.max(1.6, len * 0.02);
+          const W = len * 0.12, g = Math.max(1.4, len * 0.018);
           [-1, 1].forEach(s => [0, 1].forEach(q => {
             const o = s * (W + q * g);
             strands.push(leg(o * 0.18, o * 0.48, o, 1 - q * 0.02));
