@@ -232,6 +232,8 @@
       </div>
       <form class="form reveal" id="visitForm" novalidate>
         <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required></div>
+        <div class="field pay-only" hidden><label for="f-email">Seu e-mail <span class="opt">(para o comprovante)</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+        <div class="hp" aria-hidden="true"><label for="f-site">Não preencha</label><input id="f-site" name="site" tabindex="-1" autocomplete="off"></div>
         <div class="field-row">
           <div class="field"><label for="f-data">Dia</label><input id="f-data" name="data" type="date" required></div>
           <div class="field"><label for="f-pessoas">Pessoas</label><input id="f-pessoas" name="pessoas" type="number" min="1" max="20" value="2" inputmode="numeric" required></div>
@@ -243,9 +245,11 @@
             <option>Manhã de fim de semana, a partir das 10h</option>
           </select>
         </div>
+        <p class="pay-total pay-only" hidden><span>Sinal de reserva</span><strong class="mono" id="payTotal">R$ 0,00</strong></p>
         <p class="form-error" role="alert" hidden>Preencha seu nome e o dia, por favor.</p>
         <button class="btn btn-accent btn-wide" type="submit">Quero agendar</button>
         <p class="form-note">Ao enviar, abrimos o agendamento oficial da Vista do Forte com o seu pedido pronto.</p>
+        <p class="form-note pay-only" hidden><a class="pay-alt" href="#">Prefiro agendar sem pagar agora</a></p>
         <div class="form-ok" hidden tabindex="-1">
           <p class="ok-title">Seu pedido está pronto.</p>
           <p class="ok-text">Abrimos o agendamento oficial em outra aba. Se ela não abriu, <a class="ok-link" href="#" target="_blank" rel="noopener">toque aqui</a>. Seu resumo:</p>

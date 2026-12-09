@@ -6,7 +6,10 @@
   // agendamento: o link completo da bio (bit.ly/agendamento-...). whatsapp: só números, com DDI e DDD.
   const CONFIG = {
     agendamento: 'https://www.instagram.com/cafeteriavistadoforte/',
-    whatsapp: ''
+    whatsapp: '',
+    // Checkout Pro (Mercado Pago). Com o servidor configurado (api/config.php), o formulário
+    // passa a cobrar o sinal de reserva. Sem ele, o formulário segue com o agendamento acima.
+    checkout: 'api/checkout.php'
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -529,24 +532,82 @@
   const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   dateIn.min = today.toISOString().slice(0, 10);
   const officialUrl = () => CONFIG.whatsapp ? null : CONFIG.agendamento;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  const submitBtn = $('button[type="submit"]', form);
+  const err = $('.form-error', form);
+  const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  let pagamento = null; // { preco_por_pessoa } quando o Checkout Pro está ativo
+
+  function validar() {
     const nome = form.nome.value.trim(), data = form.data.value;
-    const err = $('.form-error', form);
-    if (!nome || !data) { err.hidden = false; (nome ? dateIn : form.nome).focus(); return; }
+    if (!nome || !data) { err.textContent = 'Preencha seu nome e o dia, por favor.'; err.hidden = false; (nome ? dateIn : form.nome).focus(); return null; }
     err.hidden = true;
     const [y, m, d] = data.split('-');
     const dt = new Date(+y, +m - 1, +d);
-    const dia = dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    const segunda = dt.getDay() === 1;
-    const resumo = `Olá! Quero agendar uma visita na Vista do Forte.\nNome: ${nome}\nDia: ${dia}\nPessoas: ${form.pessoas.value}\nMomento: ${form.periodo.value}`;
+    return { nome, data, dia: dt.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }), segunda: dt.getDay() === 1 };
+  }
+
+  function agendarSemPagar(v) {
+    const resumo = `Olá! Quero agendar uma visita na Vista do Forte.\nNome: ${v.nome}\nDia: ${v.dia}\nPessoas: ${form.pessoas.value}\nMomento: ${form.periodo.value}`;
     const url = CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(resumo)}` : officialUrl();
     window.open(url, '_blank', 'noopener');
     const ok = $('.form-ok', form);
-    $('.ok-summary', form).textContent = resumo + (segunda ? '\n\nAtenção: às segundas a cafeteria fica fechada.' : '');
+    $('.ok-summary', form).textContent = resumo + (v.segunda ? '\n\nAtenção: às segundas a cafeteria fica fechada.' : '');
     $('.ok-link', form).href = url;
     ok.hidden = false; ok.focus();
+  }
+
+  async function pagar(v) {
+    if (v.segunda) { err.textContent = 'Às segundas a cafeteria fica fechada. Escolha outro dia.'; err.hidden = false; dateIn.focus(); return; }
+    const rotulo = submitBtn.textContent;
+    submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); submitBtn.textContent = 'Abrindo o Mercado Pago…';
+    try {
+      const r = await fetch(CONFIG.checkout, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome: v.nome, email: form.email.value.trim(), data: v.data, pessoas: +form.pessoas.value, periodo: form.periodo.value, site: form.site.value })
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.url) throw new Error(res.erro || 'Não conseguimos abrir o pagamento agora. Tente de novo em instantes.');
+      location.href = res.url;
+    } catch (e) {
+      err.textContent = e.message; err.hidden = false;
+      submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); submitBtn.textContent = rotulo;
+    }
+  }
+
+  function atualizarTotal() {
+    if (!pagamento) return;
+    const n = Math.max(1, Math.min(20, parseInt(form.pessoas.value, 10) || 1));
+    $('#payTotal').textContent = brl(pagamento.preco_por_pessoa * n);
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = validar();
+    if (!v) return;
+    if (pagamento) pagar(v); else agendarSemPagar(v);
   });
+  $('.pay-alt', form).addEventListener('click', e => {
+    e.preventDefault();
+    const v = validar();
+    if (v) agendarSemPagar(v);
+  });
+  form.pessoas.addEventListener('input', atualizarTotal);
+
+  // Liga o Checkout Pro só se o servidor responder que está configurado.
+  if (CONFIG.checkout && location.protocol !== 'file:') {
+    fetch(CONFIG.checkout, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(info => {
+        if (!info || !info.ativo) return;
+        pagamento = info;
+        $$('.pay-only', form).forEach(el => { el.hidden = false; });
+        submitBtn.textContent = 'Reservar e pagar o sinal';
+        $('.form-note:not(.pay-only)', form).textContent = 'Você paga o sinal no Mercado Pago, com Pix ou cartão. A reserva vale assim que o pagamento é aprovado.';
+        atualizarTotal();
+      })
+      .catch(() => {});
+  }
   $('.ok-copy', form).addEventListener('click', async ev => {
     try { await navigator.clipboard.writeText($('.ok-summary', form).textContent); ev.target.textContent = 'Copiado'; }
     catch { ev.target.textContent = 'Selecione e copie o texto acima'; }

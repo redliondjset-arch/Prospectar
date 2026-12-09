@@ -1,0 +1,5 @@
+# Só os endpoints públicos podem ser chamados pela web.
+<FilesMatch "^(config|config\.example|lib)\.php$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

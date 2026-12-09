@@ -267,6 +267,13 @@ main:focus{outline:none}
 .ok-text a{color:var(--accent)}
 .ok-summary{margin:0;white-space:pre-wrap;font:13px/1.6 var(--f-mono);color:var(--text-primary)}
 .ok-copy{justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.field .opt{text-transform:none;letter-spacing:0;font-family:var(--f-body);color:var(--text-secondary)}
+.pay-only[hidden]{display:none}
+.pay-total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:12px;border:1px dashed var(--line-strong);font-size:15px;color:var(--text-secondary)}
+.pay-total strong{font-size:18px;color:var(--text-primary)}
+.pay-alt{color:var(--text-secondary)}
+.btn[aria-busy="true"]{opacity:.7;cursor:progress}
 
 /* rodapé */
 .footer{border-top:1px solid var(--line);padding:64px 0 32px;color:var(--text-secondary);font-size:15px}
