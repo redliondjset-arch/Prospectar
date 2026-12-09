@@ -413,7 +413,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
     <div class="picks part" id="picks" role="group" aria-label="Técnicas"></div>
     <div class="tech-stage part">
-      <svg class="tech-eye" id="techEye" viewBox="0 0 1000 405" aria-hidden="true">
+      <svg class="tech-eye" id="techEye" viewBox="0 -50 1000 310" aria-hidden="true">
         <path class="lid" d="M70 150 Q 480 330 930 120"/>
         <g id="techLashes"></g>
       </svg>
@@ -461,13 +461,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <p>Você me chama no WhatsApp, conta o efeito que imagina e a gente marca o melhor horário.</p>
       </div>
       <div class="step part">
-        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 Q 30 46 58 26"/><line x1="14" y1="24" x2="14" y2="18"/><line x1="24" y1="27" x2="24" y2="17"/><line x1="34" y1="28" x2="34" y2="16"/><line x1="44" y1="26" x2="44" y2="15"/><line x1="52" y1="23" x2="52" y2="16"/><path d="M18 40c0 6 3 11 3 11M30 42c0 6 1 12 1 12M42 39c1 6 4 11 4 11"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 Q 30 46 58 26"/><path d="M14 34c-1-5-4-9-4-9M24 37c0-6-2-11-2-11M34 37c0-6 1-12 1-12M44 34c1-6 4-10 4-10M52 30c1-4 4-7 4-7"/><line x1="12" y1="50" x2="52" y2="50"/><path d="M12 50v-3M22 50v-3M32 50v-4M42 50v-3M52 50v-3"/></svg></div>
         <div class="num">02</div>
         <h3>O mapeamento</h3>
         <p>No estúdio, estudo o seu olho e os seus fios para definir comprimento, curvatura e volume.</p>
       </div>
       <div class="step part">
-        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26 Q 32 44 58 24"/><path d="M12 30l-3 8M20 34l-2 9M28 36l-1 10M36 36l1 10M44 33l3 9M51 29l4 8"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26 Q 32 44 58 24"/><path d="M12 30l-3-8M20 34l-2-9M28 36l-1-10M36 36l1-10M44 33l3-9M51 29l4-8"/></svg></div>
         <div class="num">03</div>
         <h3>Olhos fechados</h3>
         <p>Você deita, relaxa e eu aplico fio a fio. Depois, é só voltar para a manutenção a cada 15 a 20 dias.</p>
@@ -525,8 +525,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <form class="part" id="form" novalidate>
       <div class="fields">
         <div class="f2">
-          <div class="field"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Seu nome"><div class="err" id="nomeErr">Me diga o seu nome.</div></div>
-          <div class="field"><label for="sobrenome">Sobrenome</label><input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name" placeholder="Opcional"></div>
+          <div class="field"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Seu nome" required aria-describedby="nomeErr"><div class="err" id="nomeErr">Me diga o seu nome.</div></div>
+          <div class="field"><label for="sobrenome">Sobrenome</label><input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name" placeholder="Seu sobrenome" required aria-describedby="sobErr"><div class="err" id="sobErr">Me diga o seu sobrenome.</div></div>
         </div>
         <div class="field"><label for="tecnica">Técnica</label><select id="tecnica" name="tecnica"></select></div>
         <fieldset class="field"><legend>É a sua primeira vez ou manutenção?</legend>
@@ -600,10 +600,10 @@ function lashGeometry(t, seed){
     const strands = [];
     for (let j = 0; j < t.fan; j++) {
       const off = t.fan === 1 ? 0 : (j / (t.fan - 1) - 0.5);
-      const ang = Math.atan2(p.ny, p.nx) - outward + off * (t.spread * Math.PI / 180) + (r() - 0.5) * 0.07;
+      const ang = Math.atan2(-p.ny, -p.nx) + outward + off * (t.spread * Math.PI / 180) + (r() - 0.5) * 0.05;   // fios para cima
       const L = len * (1 - Math.abs(off) * 0.18);
       const dx = Math.cos(ang), dy = Math.sin(ang);
-      const curl = (u < 0.42 ? 1 : -1) * 0.22;              // a ponta curva para o lado de fora
+      const curl = clamp((u - 0.42) * 0.5, -0.16, 0.16);   // curva contínua, sem abrir buraco no meio
       const tx = p.x + dx * L, ty = p.y + dy * L;
       const cx = p.x + dx * L * 0.55 - dy * L * curl, cy = p.y + dy * L * 0.55 + dx * L * curl;
       const bx = p.x + r() * 2 - 1;
@@ -820,13 +820,14 @@ const form = document.getElementById('form');
 form.addEventListener('submit', e => {
   e.preventDefault();
   const nome = form.nome.value.trim();
-  const err = document.getElementById('nomeErr');
-  if (!nome) { err.classList.add('show'); form.nome.focus(); return; }
-  err.classList.remove('show');
   const sob = form.sobrenome.value.trim();
+  const errN = document.getElementById('nomeErr'), errS = document.getElementById('sobErr');
+  errN.classList.toggle('show', !nome); errS.classList.toggle('show', !sob);
+  if (!nome) { form.nome.focus(); return; }
+  if (!sob) { form.sobrenome.focus(); return; }
   const msg = form.msg.value.trim();
   const lines = [
-    `Oi, Isabela! Sou ${nome}${sob ? ' ' + sob : ''} e quero agendar um horário.`,
+    `Oi, Isabela! Sou ${nome} ${sob} e quero agendar um horário.`,
     `Técnica: ${form.tecnica.value}`,
     `${form.tipo.value}`,
     `Melhor período: ${form.periodo.value}`
@@ -838,6 +839,7 @@ form.addEventListener('submit', e => {
   form.classList.add('sent');
 });
 form.nome.addEventListener('input', () => document.getElementById('nomeErr').classList.remove('show'));
+form.sobrenome.addEventListener('input', () => document.getElementById('sobErr').classList.remove('show'));
 })();
 </script>
 </body>
