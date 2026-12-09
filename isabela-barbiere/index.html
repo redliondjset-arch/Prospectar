@@ -607,7 +607,7 @@ function lidPoint(t){
 /* ===== as sete técnicas ===== */
 const TECHS = [
   { id:'Fio a Fio', tag:'Natural', desc:'Um fio sintético em cada cílio seu. Parece rímel, só que acorda pronto. O mais natural de todos.', fan:1, n:44, len:[60,96], spread:0, w:3 },
-  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:30, len:[66,104], w:1.9 },
+  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y: uma base só que se abre em duas pontas, cada uma com dois fios. Mais volume sem pesar, preenchido, macio e ainda natural.', shape:'y', n:18, len:[68,106], w:1.1 },
   { id:'Egípcio', tag:'Volume marcado', desc:'Fios em formato de W, com textura e volume bem desenhados. Para quem gosta de olhar marcante.', fan:3, n:40, len:[64,106], spread:16, w:2 },
   { id:'Fox', tag:'Olhar alongado', desc:'Fios M 5D: uma base só que se abre em cinco pontas, mais longos no canto de fora. Puxam o olhar para cima: efeito raposa, elegante e marcante.', shape:'m', n:26, len:[48,136], w:1.15, lift:1 },
   { id:'5D', tag:'Volume intenso', desc:'Leques de cinco fios bem finos. Volume escuro e denso, com a leveza de fios ultrafinos.', fan:5, n:38, len:[64,108], spread:22, w:1.4 },
@@ -633,17 +633,9 @@ function lashGeometry(t, seed){
       const Dx = Math.cos(a0), Dy = Math.sin(a0), Nx = -Dy, Ny = Dx;
       const f = v => v.toFixed(1);
       const bx = p.x, by = p.y;
-      if (t.shape === 'y') {
-        const Fx = bx + Dx * len * 0.36, Fy = by + Dy * len * 0.36;      // a haste até a bifurcação
-        [-1, 1].forEach(s => {
-          const a = a0 + s * 0.12, L2 = len * 0.64;
-          const tx = Fx + Math.cos(a) * L2, ty = Fy + Math.sin(a) * L2;
-          const cx = Fx + Dx * L2 * 0.4 + Nx * s * L2 * 0.03, cy = Fy + Dy * L2 * 0.4 + Ny * s * L2 * 0.03;
-          strands.push(`M${f(bx)} ${f(by)} L${f(Fx)} ${f(Fy)} Q${f(cx)} ${f(cy)} ${f(tx)} ${f(ty)}`);
-        });
-      } else {
+      {
         // haste grossa e curta, e do topo dela saem as pontas
-        const sl = len * (t.shape === 'u' ? 0.17 : 0.15);
+        const sl = len * (t.shape === 'u' ? 0.17 : t.shape === 'y' ? 0.12 : 0.15);
         const Sx = bx + Dx * sl, Sy = by + Dy * sl, L = len - sl;
         strands.push({ d: `M${f(bx)} ${f(by)} L${f(Sx)} ${f(Sy)}`, w: t.w * 2.6 });
         const P = (o, k) => [Sx + Dx * L * k + Nx * o, Sy + Dy * L * k + Ny * o];
@@ -651,7 +643,14 @@ function lashGeometry(t, seed){
           const [ax, ay] = P(o1, 0.22), [cx, cy] = P(o2, 0.55), [tx, ty] = P(o3, kT);
           return `M${f(Sx)} ${f(Sy)} C${f(ax)} ${f(ay)} ${f(cx)} ${f(cy)} ${f(tx)} ${f(ty)}`;
         };
-        if (t.shape === 'u') {
+        if (t.shape === 'y') {
+          // brasileiro: abre logo num V largo, cada perna com dois fios colados
+          const W = len * 0.15, g = Math.max(1.6, len * 0.02);
+          [-1, 1].forEach(s => [0, 1].forEach(q => {
+            const o = s * (W + q * g);
+            strands.push(leg(o * 0.18, o * 0.48, o, 1 - q * 0.02));
+          }));
+        } else if (t.shape === 'u') {
           // U: duas pernas paralelas, cada uma com dois fios colados
           const W = len * 0.1, g = Math.max(1.6, len * 0.02);
           [-1, 1].forEach(s => [0, 1].forEach(q => {
