@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabela Barbiere | Lash Designer em Vila Velha</title>
+<meta name="description" content="Extensão de cílios em Vila Velha com a lash designer Isabela Barbiere. Fio a fio, brasileiro, egípcio, fox, 5D, efeito suave e wispy. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#EEF0E8">
+<!-- DEPLOY STEP: og:url e og:image apontam para o endereço no ar -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isabela Barbiere | Lash Designer em Vila Velha">
+<meta property="og:description" content="Um olhar desenhado fio a fio. Extensão de cílios no Maison Reis Studio, Glória, Vila Velha.">
+<meta property="og:url" content="https://isabela-barbiere.pages.dev/">
+<meta property="og:image" content="https://isabela-barbiere.pages.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EEF0E8'/%3E%3Cpath d='M22 50c6-10 9-22 12-34M24 28c10-6 22-8 22-2s-10 8-14 10c8 0 16 2 16 8s-8 10-18 10c-6 0-10-2-10-5s6-5 14-4' fill='none' stroke='%2356704E' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#EEF0E8; --panel:#E3E7DB; --accent:#56704E; --accent-hover:#465E40; --accent-muted:#B6C4AB;
+  --blush:#EAD6CF; --text-primary:#2B302C; --text-secondary:#5B635C; --deep:#26302A; --deep-text:#E9EDE3;
+  --line:#7F8D79; --ink:#2B302C;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --display:'Italiana',Georgia,serif; --body:'Jost',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  --nav-h:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--text-primary);font-family:var(--body);font-weight:300;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;animation:pagein .9s var(--ease-out) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .3s var(--ease-out)}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ===== ambiente fixo ===== */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient::before,.ambient::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(40px);opacity:.55}
+.ambient::before{background:radial-gradient(circle,rgba(182,196,171,.55),rgba(182,196,171,0) 65%);left:-20vmax;top:-10vmax;animation:drift1 80s var(--ease-io) -20s infinite alternate}
+.ambient::after{background:radial-gradient(circle,rgba(234,214,207,.6),rgba(234,214,207,0) 65%);right:-25vmax;bottom:-25vmax;animation:drift2 96s var(--ease-io) -35s infinite alternate}
+@keyframes drift1{to{transform:translate(30vw,40vh)}}
+@keyframes drift2{to{transform:translate(-35vw,-30vh)}}
+.grain{position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== navegação ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,56px);transition:background-color .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.nav.solid{background:rgba(238,240,232,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(43,48,44,.08)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:30px;height:auto}
+.brand span{font-family:var(--body);font-weight:400;font-size:.92rem;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.nav ul{display:flex;gap:clamp(16px,2.4vw,34px);list-style:none;align-items:baseline}
+.nav ul a{text-decoration:none;font-size:.95rem;color:var(--text-secondary);position:relative;transition:color .3s var(--ease-out)}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
+.nav ul a:hover{color:var(--text-primary)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav ul a.btn{color:#fff}
+.nav ul a.btn::after{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:400;font-size:.98rem;letter-spacing:.02em;padding:13px 26px;border-radius:999px;cursor:pointer;transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),transform .35s var(--ease-out),color .35s var(--ease-out)}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--accent-hover);border-color:var(--line)}
+.btn.ghost:hover{background:rgba(86,112,78,.08);border-color:var(--accent)}
+.btn.small{padding:9px 20px;font-size:.92rem}
+.btn svg{width:18px;height:18px;flex:none}
+@media (pointer:coarse){.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+@media (max-width:900px){.nav ul li:not(.cta){display:none}}
+@media (max-width:420px){.brand span{font-size:.8rem;letter-spacing:.16em}}
+
+/* ===== hero ===== */
+.hero{position:relative;height:380vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);padding:var(--nav-h) clamp(18px,4vw,56px) 0}
+.bands{position:relative;align-self:center;height:min(460px,70vh)}
+.band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none}
+.band.on{pointer-events:auto}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.band h1,.band h2,.static-copy h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.2vw,5rem);line-height:1.04;letter-spacing:-.005em;margin:18px 0 22px;max-width:12ch}
+.band p,.static-copy p{max-width:40ch;color:var(--text-secondary);font-size:1.12rem}
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-block}
+.b1{--k:0}
+.b1 .w{--kc:clamp(0,(var(--k) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-28px))}
+.b1 .kicker{opacity:clamp(0,var(--k)*3,1)}
+.b1 p{opacity:clamp(0,(var(--k) - .5)*3,1);transform:translateY(calc((1 - clamp(0,(var(--k) - .5)*3,1))*-10px))}
+.b2 .c{--kc:clamp(0,(var(--k) - var(--th,0))*3.2,1);opacity:var(--kc);transform:translateX(calc((1 - var(--kc))*var(--jx,24px)))}
+.b2 .kicker{opacity:clamp(0,var(--k)*3,1)}
+.b2 p{opacity:clamp(0,(var(--k) - .62)*3.5,1)}
+.b3 .w{--kc:clamp(0,(var(--k) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*30px))}
+.b3 .kicker{opacity:clamp(0,var(--k)*3,1)}
+.b3 p{--ks:clamp(0,(var(--k) - .62)*4,1);opacity:var(--ks);transform:translateY(calc((1 - var(--ks))*16px))}
+.b3 .row{--kb:clamp(0,(var(--k) - .76)*5,1);opacity:var(--kb);transform:translateY(calc((1 - var(--kb))*16px))}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.place{display:flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--text-secondary)}
+.place svg{width:14px;height:14px;color:var(--accent)}
+
+.visual{position:relative;height:100%}
+.arch{position:absolute;left:50%;bottom:0;opacity:0;width:min(34vw,52vh,460px);aspect-ratio:3/4.3;transform:translateX(-50%);border-radius:999px 999px 0 0;overflow:hidden;background:#DCDDD9}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.curtain{position:absolute;inset:-1px;background:var(--canvas);will-change:transform}
+.arch-line{position:absolute;left:50%;bottom:0;width:calc(min(34vw,52vh,460px) + 28px);aspect-ratio:3/4.3;transform:translateX(-50%);overflow:visible;pointer-events:none}
+.arch-line path{fill:none;stroke:var(--accent);stroke-width:.24;stroke-dasharray:1;stroke-dashoffset:1}
+.eye{position:absolute;left:4%;width:92%;top:50%;margin-top:-18.63%;overflow:visible;transform-origin:0 0;will-change:transform}
+.eye .lid{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.eye .lash{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.eye .map{opacity:0}
+.eye .map text{font-family:var(--mono);font-size:19px;fill:var(--accent);text-anchor:middle}
+.eye .map line{stroke:var(--accent);stroke-width:1.2}
+.eye .map .tick{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*10px));transform-box:fill-box}
+.eye-slot{position:absolute;left:14%;width:72%;top:2%;aspect-ratio:1000/405;pointer-events:none}
+.hud{position:absolute;right:4%;top:14%;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--text-secondary);background:rgba(238,240,232,.7);border:1px solid rgba(127,141,121,.35);border-radius:10px;padding:8px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud b{font-weight:400;color:var(--accent)}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary);pointer-events:none}
+.cue i{display:block;width:1px;height:42px;background:linear-gradient(var(--accent),rgba(86,112,78,0));transform-origin:top;animation:cue 2.4s var(--ease-io) -1s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.static-copy{display:none}
+@media (max-height:560px){.hud,.cue{display:none}}
+
+/* hero estático: os cinco portões, idênticos aos do JS */
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:auto;display:flex;flex-direction:column-reverse;gap:28px;padding:calc(var(--nav-h) + 12px) 20px 56px;overflow:visible}
+  .bands,.hud,.cue{display:none}
+  .static-copy{display:block;text-align:left}
+  .static-copy h1{max-width:13ch;font-size:clamp(2.5rem,9vw,4rem)}
+  .visual{height:auto;display:flex;flex-direction:column;align-items:center;padding-top:6vw}
+  .eye-slot{display:none}
+  .eye{position:relative;left:auto;top:auto;margin:0 0 -6%;width:min(96%,560px);transform:none!important;z-index:2;order:-1}
+  .arch,.arch-line{position:relative;left:auto;bottom:auto;transform:none;width:min(62vw,340px)}
+  .arch-line{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:calc(min(62vw,340px) + 24px)}
+  .arch-line path{stroke-dashoffset:0}
+  .curtain{display:none}
+  .arch{opacity:1!important}
+}
+
+/* ===== seções ===== */
+section.block{position:relative;overflow:clip;padding:clamp(88px,12vw,160px) clamp(20px,5vw,72px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2.title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.4vw,3.7rem);line-height:1.08;margin:16px 0 20px;max-width:16ch}
+.lede{color:var(--text-secondary);max-width:52ch;font-size:1.1rem}
+
+/* entradas */
+.reveal .part{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in .part{opacity:1;transform:none}
+.reveal.in .part:nth-child(2){transition-delay:.1s}
+.reveal.in .part:nth-child(3){transition-delay:.2s}
+.reveal.in .part:nth-child(4){transition-delay:.3s}
+.reveal.in .part:nth-child(5){transition-delay:.4s}
+.reveal.in .part:nth-child(6){transition-delay:.5s}
+.reveal.done .part,.reveal.done .part:nth-child(n){transition-delay:0s!important}
+
+/* quem desenha */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,110px);align-items:center}
+.about blockquote{font-family:var(--display);font-size:clamp(2.3rem,4.8vw,4.1rem);line-height:1.1;max-width:13ch}
+.about blockquote em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.about blockquote em svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
+.about blockquote em path{fill:none;stroke:var(--accent-muted);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease-out) .5s}
+.reveal.in blockquote em path{stroke-dashoffset:0}
+.about .txt p+p{margin-top:16px}
+.about .txt p{color:var(--text-secondary);max-width:46ch}
+.sign{display:flex;align-items:center;gap:16px;margin-top:32px}
+.sign img{width:54px}
+.sign span{font-family:var(--display);font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase}
+.sign small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:var(--accent)}
+.mono-wm{position:absolute;right:-4vw;top:8%;width:min(36vw,440px);opacity:.09;pointer-events:none}
+.live .mono-wm{animation:breathe 9s var(--ease-io) -3s infinite alternate}
+@keyframes breathe{to{transform:translateY(-18px) rotate(-2deg)}}
+
+/* técnicas */
+#tecnicas{background:var(--panel);border-radius:clamp(24px,4vw,48px);margin:0 clamp(8px,2vw,28px)}
+.tech-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.pick{border:1px solid rgba(127,141,121,.55);background:rgba(238,240,232,.6);border-radius:999px;padding:10px 18px;cursor:pointer;display:flex;align-items:baseline;gap:10px;transition:background-color .35s var(--ease-out),border-color .35s var(--ease-out),color .35s var(--ease-out),transform .35s var(--ease-out)}
+.pick b{font-weight:400;font-size:1rem}
+.pick span{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--text-secondary);transition:color .35s var(--ease-out)}
+.pick:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pick[aria-pressed="true"] span{color:#E3EBDD}
+@media (pointer:coarse){.pick{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}
+.tech-stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:36px}
+.tech-eye{width:100%;overflow:visible}
+.tech-eye .lid{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+.tech-eye .lash{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease-out);transition-delay:var(--d,0s)}
+.tech-eye.drawn .lash{stroke-dashoffset:0}
+.tech-eye .lash.soft{stroke:#4A514C}
+.tech-card{background:var(--canvas);border-radius:22px;padding:30px;box-shadow:0 20px 50px -30px rgba(43,48,44,.35)}
+.tech-card .kicker{display:block}
+.tech-card h3{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1.1;margin:10px 0 12px}
+.tech-card p{color:var(--text-secondary);min-height:5.2em}
+.tech-card .btn{margin-top:20px}
+.swap{transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+.swap.out{opacity:0;transform:translateY(8px)}
+
+/* resultados */
+.gal-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.gal-head a{font-family:var(--mono);font-size:.85rem;letter-spacing:.04em;color:var(--accent-hover);text-decoration:none;border-bottom:1px solid var(--accent-muted);padding-bottom:3px;transition:border-color .3s var(--ease-out)}
+.gal-head a:hover{border-color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:clamp(10px,1.4vw,18px);margin-top:44px}
+.gallery figure{position:relative;overflow:hidden;border-radius:18px;background:var(--panel)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.gallery figure:hover img{transform:scale(1.05)}
+.g1{grid-column:1/5;grid-row:1/4}.g2{grid-column:5/10;grid-row:1/3}.g3{grid-column:10/13;grid-row:1/4}
+.g4{grid-column:5/10;grid-row:3/6}.g5{grid-column:1/5;grid-row:4/6}.g6{grid-column:10/13;grid-row:4/6}
+@media (max-width:720px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:42vw}.gallery figure{grid-column:auto!important;grid-row:auto!important}.g1,.g6{grid-row:span 2!important}}
+
+/* como funciona */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:64px}
+.steps .thread{position:absolute;left:8%;right:8%;top:58px;height:60px;width:84%;overflow:visible;pointer-events:none}
+.steps .thread path{fill:none;stroke:var(--accent-muted);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease-io) .2s}
+.steps.in .thread path{stroke-dashoffset:0}
+.step{position:relative;z-index:1}
+.step .ico{width:116px;height:116px;border-radius:50%;background:var(--canvas);border:1px solid rgba(127,141,121,.4);display:grid;place-items:center;margin-bottom:28px}
+.step .ico svg{width:64px;height:64px;overflow:visible}
+.step .ico path,.step .ico circle,.step .ico line{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step .num{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--accent)}
+.step h3{font-family:var(--display);font-weight:400;font-size:2rem;margin:6px 0 10px}
+.step p{color:var(--text-secondary);max-width:32ch}
+
+/* cuidados */
+#cuidado{background:linear-gradient(180deg,rgba(234,214,207,0),rgba(234,214,207,.45) 30%,rgba(234,214,207,.45) 70%,rgba(234,214,207,0))}
+.care{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.care .sticky{position:sticky;top:calc(var(--nav-h) + 40px)}
+.care ol{list-style:none;counter-reset:c}
+.care li{counter-increment:c;padding:34px 0;border-top:1px solid rgba(127,141,121,.4);display:grid;grid-template-columns:64px 1fr;gap:10px}
+.care li:last-child{border-bottom:1px solid rgba(127,141,121,.4)}
+.care li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:.82rem;color:var(--accent);padding-top:8px}
+.care h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.2;margin-bottom:8px}
+.care p{color:var(--text-secondary)}
+
+/* dúvidas */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px)}
+details{border-bottom:1px solid rgba(127,141,121,.4)}
+details:first-of-type{border-top:1px solid rgba(127,141,121,.4)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0;font-size:1.2rem;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary i{position:relative;flex:none;width:14px;height:14px}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:var(--accent);transition:transform .4s var(--ease-out)}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:rotate(0)}
+details .ans{color:var(--text-secondary);padding:0 40px 26px 0;max-width:60ch}
+details[open] .ans{animation:ansin .5s var(--ease-out)}
+@keyframes ansin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* agendar */
+#agendar{background:var(--deep);color:var(--deep-text);border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0;margin-top:40px;overflow:hidden}
+#agendar .kicker{color:#9FB295}
+#agendar .lede{color:#C5CEBF}
+.book{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:start}
+.contact{list-style:none;margin-top:40px}
+.contact li{padding:16px 0;border-top:1px solid rgba(182,196,171,.25);display:grid;grid-template-columns:110px 1fr;align-items:baseline}
+.contact span{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#9FB295}
+.contact a{text-decoration:none;border-bottom:1px solid rgba(182,196,171,.4);transition:border-color .3s var(--ease-out)}
+.contact a:hover{border-color:#E9EDE3}
+form{background:rgba(233,237,227,.05);border:1px solid rgba(182,196,171,.22);border-radius:24px;padding:clamp(22px,3vw,38px)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+.field>label,.field legend{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#B6C4AB;margin-bottom:8px}
+fieldset{border:0}
+input[type=text],select,textarea{width:100%;background:rgba(233,237,227,.07);border:1px solid rgba(182,196,171,.45);border-radius:12px;padding:13px 14px;color:var(--deep-text);transition:border-color .3s var(--ease-out),background-color .3s var(--ease-out)}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:#B6C4AB;background:rgba(233,237,227,.12)}
+select option{color:var(--text-primary)}
+textarea{min-height:92px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid rgba(182,196,171,.45);border-radius:999px;font-size:.95rem;transition:background-color .3s var(--ease-out),border-color .3s var(--ease-out),color .3s var(--ease-out)}
+.opts input:checked+span{background:#E9EDE3;color:var(--deep);border-color:#E9EDE3}
+.opts input:focus-visible+span{outline:2px solid #B6C4AB;outline-offset:3px}
+#agendar .btn{background:#E9EDE3;border-color:#E9EDE3;color:var(--deep);width:100%;margin-top:8px;font-weight:500}
+#agendar .btn:hover{background:#fff;border-color:#fff}
+.hint{font-size:.85rem;color:#B6C4AB;margin-top:12px}
+.err{color:#F2C4B6;font-size:.85rem;margin-top:6px;display:none}
+.err.show{display:block}
+.ok{display:none;text-align:left}
+.ok h3{font-family:var(--display);font-weight:400;font-size:2.4rem;margin-bottom:10px}
+.ok p{color:#C5CEBF}
+.ok a{color:#E9EDE3}
+form.sent .fields{display:none}
+form.sent .ok{display:block;animation:ansin .6s var(--ease-out)}
+.wm-deep{position:absolute;left:-6vw;bottom:-10%;width:min(40vw,460px);opacity:.06;filter:brightness(2.4);pointer-events:none}
+
+footer{background:var(--deep);color:#B6C4AB;padding:34px clamp(20px,5vw,72px) 40px;border-top:1px solid rgba(182,196,171,.18)}
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;font-size:.92rem}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none;color:#E9EDE3;opacity:.85;transition:opacity .3s var(--ease-out)}
+footer a:hover{opacity:1}
+
+@media (max-width:900px){
+  .about,.care,.faq-grid,.book,.tech-stage{grid-template-columns:1fr}
+  .care .sticky{position:static}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .steps .thread{display:none}
+  .mono-wm{width:60vw;top:auto;bottom:-6%;right:-14vw}
+}
+@media (max-width:720px){.picks{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:4px 20px 10px;scrollbar-width:none}.picks::-webkit-scrollbar{display:none}.pick{flex:none}.tech-head{gap:8px}}
+@media (max-width:520px){.f2{grid-template-columns:1fr;gap:0}.contact li{grid-template-columns:1fr;gap:4px}}
+
+/* pausas */
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+/* movimento reduzido */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .reveal .part{opacity:1;transform:none}
+  .about blockquote em path,.steps .thread path,.tech-eye .lash{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<div class="ambient" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="brand" href="#topo" aria-label="Isabela Barbiere, início"><img src="assets/monograma.png" alt="" width="30" height="37"><span>Isabela Barbiere</span></a>
+  <ul>
+    <li><a href="#tecnicas">Técnicas</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#cuidado">Cuidados</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+    <li class="cta"><a class="btn small" href="#agendar">Agendar</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="topo" aria-label="Apresentação">
+  <div class="stage" id="stage">
+    <div class="bands" id="bands">
+      <div class="band b1" data-a="0" data-b="0.30">
+        <div class="kicker">Isabela Barbiere · Lash Designer</div>
+        <h1 data-split="w">Um olhar desenhado fio a fio.</h1>
+        <p>Extensão de cílios em Vila Velha, feita com calma e pensada para o formato do seu olho.</p>
+      </div>
+      <div class="band b2" data-a="0.34" data-b="0.62">
+        <div class="kicker">Antes de aplicar</div>
+        <h2 data-split="c">Antes do primeiro fio, eu estudo o seu olho.</h2>
+        <p>Comprimento, curvatura e espessura saem do formato do seu olho. Não de uma foto da internet.</p>
+      </div>
+      <div class="band b3" data-a="0.68" data-b="1">
+        <div class="kicker">Maison Reis Studio · Glória, Vila Velha</div>
+        <h2 data-split="w">Leve no olhar. Segura para os seus cílios.</h2>
+        <p>Fio a fio, brasileiro, egípcio, fox, 5D, efeito suave e wispy. Cada efeito nasce do seu olho.</p>
+        <div class="row">
+          <a class="btn wa" href="https://wa.me/5527988254257" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Agendar pelo WhatsApp</a>
+          <a class="btn ghost" href="#tecnicas">Ver técnicas</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="static-copy">
+      <div class="kicker">Isabela Barbiere · Lash Designer</div>
+      <h1>Um olhar desenhado fio a fio.</h1>
+      <p>Extensão de cílios em Vila Velha, feita com calma e pensada para o formato do seu olho.</p>
+      <div class="row">
+        <a class="btn wa" href="https://wa.me/5527988254257" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        <a class="btn ghost" href="#tecnicas">Ver técnicas</a>
+      </div>
+      <div class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Maison Reis Studio · Glória, Vila Velha</div>
+    </div>
+
+    <div class="visual" id="visual" aria-hidden="true">
+      <svg class="arch-line" viewBox="0 0 100 143" preserveAspectRatio="none"><path pathLength="1" d="M0 143 V50 A50 50 0 0 1 100 50 V143"/></svg>
+      <div class="arch"><img src="assets/isabela.jpg" alt="" width="671" height="1192" fetchpriority="high"><div class="curtain" id="curtain"></div></div>
+      <div class="eye-slot" id="eyeSlot"></div>
+      <svg class="eye" id="eye" viewBox="0 0 1000 405">
+        <g class="map" id="map"></g>
+        <path class="lid" id="lid" pathLength="1" d="M70 150 Q 480 330 930 120"/>
+        <g id="heroLashes"></g>
+      </svg>
+      <div class="hud" id="hud">fio <b id="hudN">00</b> de <span id="hudT">00</span></div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true"><span>Role para desenhar os fios</span><i></i></div>
+  </div>
+</section>
+
+<section class="block reveal" id="sobre" aria-labelledby="sobre-t">
+  <img class="mono-wm" src="assets/monograma.png" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap about">
+    <div class="part">
+      <div class="kicker" id="sobre-t">Quem desenha</div>
+      <blockquote style="margin-top:20px">Eu não colo cílios prontos. Eu <em>desenho<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 30 2, 70 2, 98 6"/></svg></em> o seu olhar.</blockquote>
+    </div>
+    <div class="txt part">
+      <p>Sou a Isabela. Atendo no Maison Reis Studio, na Glória, em Vila Velha. Cada atendimento começa olhando para você: o formato do olho, a direção dos seus fios e o quanto eles aguentam.</p>
+      <p>Só depois escolho comprimento, curvatura e espessura. Assim o resultado fica com a sua cara, confortável no dia a dia e bonito até a próxima manutenção.</p>
+      <div class="sign"><img src="assets/monograma.png" alt="" loading="lazy"><div><span>Isabela Barbiere</span><small>LASH DESIGNER</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="tecnicas" aria-labelledby="tec-t">
+  <div class="wrap">
+    <div class="tech-head part">
+      <div>
+        <div class="kicker">Escolha o seu efeito</div>
+        <h2 class="title" id="tec-t">Sete jeitos de abrir o olhar.</h2>
+      </div>
+      <p class="lede">Toque em uma técnica e veja os fios mudarem. A que você escolher já entra no seu pedido de horário.</p>
+    </div>
+    <div class="picks part" id="picks" role="group" aria-label="Técnicas"></div>
+    <div class="tech-stage part">
+      <svg class="tech-eye" id="techEye" viewBox="0 0 1000 405" aria-hidden="true">
+        <path class="lid" d="M70 150 Q 480 330 930 120"/>
+        <g id="techLashes"></g>
+      </svg>
+      <div class="tech-card">
+        <div class="swap" id="techSwap">
+          <span class="kicker" id="techTag">Natural</span>
+          <h3 id="techName">Fio a Fio</h3>
+          <p id="techDesc"></p>
+        </div>
+        <a class="btn" href="#agendar" id="techPick">Quero este efeito</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="resultados" aria-labelledby="res-t">
+  <div class="wrap">
+    <div class="gal-head part">
+      <h2 class="title" id="res-t">Olhares que saíram daqui.</h2>
+      <a href="https://instagram.com/lashby.isab" target="_blank" rel="noopener">Mais no Instagram @lashby.isab</a>
+    </div>
+    <div class="gallery part">
+      <figure class="g1"><img src="assets/resultado-1.jpg" alt="Extensão de cílios com efeito alongado em olho castanho-esverdeado" loading="lazy" width="900" height="1114"></figure>
+      <figure class="g2"><img src="assets/resultado-2.jpg" alt="Close de extensão volumosa com fios bem marcados" loading="lazy" width="766" height="511"></figure>
+      <figure class="g3"><img src="assets/resultado-3.jpg" alt="Extensão de cílios com volume escuro em olho castanho" loading="lazy" width="736" height="981"></figure>
+      <figure class="g4"><img src="assets/resultado-4.jpg" alt="Extensão com volume denso vista de lado" loading="lazy" width="828" height="803"></figure>
+      <figure class="g5"><img src="assets/resultado-5.jpg" alt="Cliente com extensão de cílios efeito delineado" loading="lazy" width="900" height="844"></figure>
+      <figure class="g6"><img src="assets/resultado-6.jpg" alt="Cliente com extensão de cílios natural e olhos verdes" loading="lazy" width="900" height="1202"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="part">
+      <div class="kicker">Como funciona</div>
+      <h2 class="title" id="como-t">Do primeiro oi ao olhar pronto.</h2>
+    </div>
+    <div class="steps reveal" id="steps">
+      <svg class="thread" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30 C 160 60, 340 0, 500 30 S 840 60, 1000 30"/></svg>
+      <div class="step part">
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28l-12 10v-10h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z"/><line x1="18" y1="26" x2="46" y2="26"/><line x1="18" y1="34" x2="38" y2="34"/></svg></div>
+        <div class="num">01</div>
+        <h3>A conversa</h3>
+        <p>Você me chama no WhatsApp, conta o efeito que imagina e a gente marca o melhor horário.</p>
+      </div>
+      <div class="step part">
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 Q 30 46 58 26"/><line x1="14" y1="24" x2="14" y2="18"/><line x1="24" y1="27" x2="24" y2="17"/><line x1="34" y1="28" x2="34" y2="16"/><line x1="44" y1="26" x2="44" y2="15"/><line x1="52" y1="23" x2="52" y2="16"/><path d="M18 40c0 6 3 11 3 11M30 42c0 6 1 12 1 12M42 39c1 6 4 11 4 11"/></svg></div>
+        <div class="num">02</div>
+        <h3>O mapeamento</h3>
+        <p>No estúdio, estudo o seu olho e os seus fios para definir comprimento, curvatura e volume.</p>
+      </div>
+      <div class="step part">
+        <div class="ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 26 Q 32 44 58 24"/><path d="M12 30l-3 8M20 34l-2 9M28 36l-1 10M36 36l1 10M44 33l3 9M51 29l4 8"/></svg></div>
+        <div class="num">03</div>
+        <h3>Olhos fechados</h3>
+        <p>Você deita, relaxa e eu aplico fio a fio. Depois, é só voltar para a manutenção a cada 15 a 20 dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="cuidado" aria-labelledby="cui-t">
+  <div class="wrap care">
+    <div class="sticky part">
+      <div class="kicker">Seus cílios em primeiro lugar</div>
+      <h2 class="title" id="cui-t">Bonito hoje. Saudável depois.</h2>
+      <p class="lede">Medo de alergia, de estragar os cílios ou de o efeito sumir rápido é normal. É por isso que eu trabalho assim:</p>
+    </div>
+    <ol class="part">
+      <li><div><h3>Atenção à alergia</h3><p>Se você já teve reação a cola, esmalte ou maquiagem, me conte antes. A gente avalia junto se é seguro aplicar.</p></div></li>
+      <li><div><h3>O peso certo para o seu fio</h3><p>Fio grosso demais puxa e derruba o cílio natural. Eu escolho a espessura que o seu cílio aguenta, sem forçar.</p></div></li>
+      <li><div><h3>Manutenção no tempo certo</h3><p>Seus cílios caem e nascem o tempo todo. Voltando a cada 15 a 20 dias, o efeito fica sempre cheio.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block reveal" id="duvidas" aria-labelledby="duv-t">
+  <div class="wrap faq-grid">
+    <div class="part">
+      <div class="kicker">Dúvidas</div>
+      <h2 class="title" id="duv-t">De quem vai fazer pela primeira vez.</h2>
+      <p class="lede">Ficou alguma pergunta? Me chame no <a href="https://wa.me/5527988254257" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+    <div class="part">
+      <details><summary>Quanto tempo dura a extensão?<i aria-hidden="true"></i></summary><div class="ans">Os fios acompanham o ciclo natural dos seus cílios, que caem e renascem. Por isso a manutenção é feita a cada 15 a 20 dias, para o efeito continuar cheio.</div></details>
+      <details><summary>Extensão estraga os cílios naturais?<i aria-hidden="true"></i></summary><div class="ans">Quando o peso do fio respeita o seu cílio e a remoção é feita pela profissional, não. O problema vem de fio pesado demais ou de arrancar em casa. Por isso o mapeamento vem antes de tudo.</div></details>
+      <details><summary>Tenho alergia. Posso fazer?<i aria-hidden="true"></i></summary><div class="ans">Me conte antes de agendar e a gente avalia junto. Se depois da aplicação aparecer coceira, vermelhidão ou inchaço, me chame na hora e procure um oftalmologista.</div></details>
+      <details><summary>Como cuidar em casa?<i aria-hidden="true"></i></summary><div class="ans">Nas primeiras 24 horas, evite molhar. Depois, lave com espuma própria para cílios, penteie com a escovinha, evite rímel e óleo na região e, se puder, durma de barriga para cima.</div></details>
+      <details><summary>Qual técnica combina comigo?<i aria-hidden="true"></i></summary><div class="ans">Depende do seu olho e do efeito que você quer. Se estiver em dúvida, escolha "Quero ajuda para escolher" no pedido e eu te indico no atendimento.</div></details>
+      <details><summary>Quanto custa?<i aria-hidden="true"></i></summary><div class="ans">Os valores mudam conforme a técnica. Me chame no WhatsApp e eu te passo a tabela atualizada.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="agendar" aria-labelledby="ag-t">
+  <img class="wm-deep" src="assets/monograma.png" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap book">
+    <div class="part">
+      <div class="kicker">Agendar</div>
+      <h2 class="title" id="ag-t">Vamos desenhar o seu olhar?</h2>
+      <p class="lede">Preencha em 20 segundos. O seu WhatsApp abre com a mensagem pronta para mim.</p>
+      <ul class="contact">
+        <li><span>Onde</span><div>Maison Reis Studio, Glória, Vila Velha, ES</div></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/5527988254257" target="_blank" rel="noopener">(27) 98825-4257</a></li>
+        <li><span>Instagram</span><a href="https://instagram.com/lashby.isab" target="_blank" rel="noopener">@lashby.isab</a></li>
+      </ul>
+    </div>
+    <form class="part" id="form" novalidate>
+      <div class="fields">
+        <div class="f2">
+          <div class="field"><label for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Seu nome"><div class="err" id="nomeErr">Me diga o seu nome.</div></div>
+          <div class="field"><label for="sobrenome">Sobrenome</label><input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name" placeholder="Opcional"></div>
+        </div>
+        <div class="field"><label for="tecnica">Técnica</label><select id="tecnica" name="tecnica"></select></div>
+        <fieldset class="field"><legend>É a sua primeira vez ou manutenção?</legend>
+          <div class="opts"><label><input type="radio" name="tipo" value="Primeira vez" checked><span>Primeira vez</span></label><label><input type="radio" name="tipo" value="Manutenção"><span>Manutenção</span></label></div>
+        </fieldset>
+        <fieldset class="field"><legend>Melhor período</legend>
+          <div class="opts"><label><input type="radio" name="periodo" value="manhã" checked><span>Manhã</span></label><label><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label><label><input type="radio" name="periodo" value="noite"><span>Noite</span></label></div>
+        </fieldset>
+        <div class="field"><label for="msg">Quer contar algo? (opcional)</label><textarea id="msg" name="msg" placeholder="Alergias, um efeito que você viu, o dia que prefere"></textarea></div>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+        <p class="hint">A mensagem vai direto para o WhatsApp da Isabela. Nada fica salvo neste site.</p>
+      </div>
+      <div class="ok" role="status" aria-live="polite">
+        <h3>Pedido pronto.</h3>
+        <p>O seu WhatsApp abriu com a mensagem para mim. É só tocar em enviar que eu te respondo para confirmar o horário. Se ele não abriu, <a id="waAgain" href="https://wa.me/5527988254257" target="_blank" rel="noopener">toque aqui</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Isabela Barbiere, Lash Designer · Vila Velha, ES</div>
+    <nav aria-label="Rodapé"><a href="https://instagram.com/lashby.isab" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5527988254257" target="_blank" rel="noopener">WhatsApp</a><a href="#topo">Voltar ao topo</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const WA = '5527988254257';
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const smoothstep = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+function rng(seed){ let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+
+/* ===== geometria da pálpebra: Q(70,150) (480,330) (930,120) ===== */
+const P0 = [70,150], P1 = [480,330], P2 = [930,120];
+function lidPoint(t){
+  const u = 1 - t;
+  const x = u*u*P0[0] + 2*u*t*P1[0] + t*t*P2[0];
+  const y = u*u*P0[1] + 2*u*t*P1[1] + t*t*P2[1];
+  const dx = 2*u*(P1[0]-P0[0]) + 2*t*(P2[0]-P1[0]);
+  const dy = 2*u*(P1[1]-P0[1]) + 2*t*(P2[1]-P1[1]);
+  const l = Math.hypot(dx, dy);
+  return { x, y, nx: -dy / l, ny: dx / l };   // normal apontando para baixo
+}
+
+/* ===== as sete técnicas ===== */
+const TECHS = [
+  { id:'Fio a Fio', tag:'Natural', desc:'Um fio sintético em cada cílio seu. Parece rímel, só que acorda pronto. O mais natural de todos.', fan:1, n:44, len:[60,96], spread:0, w:3 },
+  { id:'Brasileiro', tag:'Volume leve', desc:'Fios em formato de Y que dão mais volume sem pesar. Preenchido, macio e ainda natural.', fan:2, n:44, len:[62,100], spread:10, w:2.3 },
+  { id:'Egípcio', tag:'Volume marcado', desc:'Fios em formato de W, com textura e volume bem desenhados. Para quem gosta de olhar marcante.', fan:3, n:40, len:[64,106], spread:16, w:2 },
+  { id:'Fox', tag:'Olhar alongado', desc:'Fios mais longos e erguidos no canto de fora, que puxam o olhar para cima. Efeito raposa, elegante e marcante.', fan:2, n:44, len:[40,132], spread:9, w:2.2, lift:1 },
+  { id:'5D', tag:'Volume intenso', desc:'Leques de cinco fios bem finos. Volume escuro e denso, com a leveza de fios ultrafinos.', fan:5, n:38, len:[64,108], spread:22, w:1.4 },
+  { id:'Efeito Suave', tag:'Discreto', desc:'Volume leve e esfumado, para realçar sem chamar atenção. Ideal para a primeira vez.', fan:2, n:38, len:[46,76], spread:8, w:1.7, soft:1 },
+  { id:'Wispy', tag:'Tendência', desc:'Base cheia com pontas mais longas espaçadas. Efeito despenteado, moderno e com movimento.', fan:3, n:40, len:[56,90], spread:14, w:1.8, spike:1 }
+];
+const HERO = { fan:2, n:64, len:[58,112], spread:9, w:2.1 };
+
+function lashGeometry(t, seed){
+  const r = rng(seed); const out = [];
+  for (let i = 0; i < t.n; i++) {
+    const u = 0.04 + 0.92 * (i / (t.n - 1));
+    const p = lidPoint(u);
+    let prof = Math.sin(Math.PI * Math.pow(u, 0.85));
+    if (t.lift) prof = 0.2 + 0.85 * Math.pow(u, 1.7);
+    let len = t.len[0] + (t.len[1] - t.len[0]) * prof;
+    if (t.spike && i % 5 === 2) len *= 1.5;
+    len *= 0.94 + r() * 0.12;
+    const outward = (u - 0.42) * (t.lift ? 1.15 : 0.75);   // fios do canto de fora puxam para fora
+    const strands = [];
+    for (let j = 0; j < t.fan; j++) {
+      const off = t.fan === 1 ? 0 : (j / (t.fan - 1) - 0.5);
+      const ang = Math.atan2(p.ny, p.nx) - outward + off * (t.spread * Math.PI / 180) + (r() - 0.5) * 0.07;
+      const L = len * (1 - Math.abs(off) * 0.18);
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      const curl = (u < 0.42 ? 1 : -1) * 0.22;              // a ponta curva para o lado de fora
+      const tx = p.x + dx * L, ty = p.y + dy * L;
+      const cx = p.x + dx * L * 0.55 - dy * L * curl, cy = p.y + dy * L * 0.55 + dx * L * curl;
+      const bx = p.x + r() * 2 - 1;
+      strands.push(`M${bx.toFixed(1)} ${p.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`);
+    }
+    out.push({ u, x: p.x, y: p.y, strands });
+  }
+  return out;
+}
+function renderLashes(g, t, seed, delayed){
+  g.textContent = '';
+  const geo = lashGeometry(t, seed); const groups = [];
+  geo.forEach((l, i) => {
+    const gg = document.createElementNS(NS, 'g');
+    l.strands.forEach(d => {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', d); p.setAttribute('pathLength', '1');
+      p.setAttribute('class', 'lash' + (t.soft ? ' soft' : ''));
+      p.setAttribute('stroke-width', t.w);
+      if (delayed) p.style.setProperty('--d', (i * 0.012).toFixed(3) + 's');
+      gg.appendChild(p);
+    });
+    g.appendChild(gg); groups.push({ el: gg, paths: [...gg.children], k: -1 });
+  });
+  return { geo, groups };
+}
+
+/* ===== hero ===== */
+const hero = document.getElementById('topo');
+const stage = document.getElementById('stage');
+const eye = document.getElementById('eye');
+const lid = document.getElementById('lid');
+const map = document.getElementById('map');
+const curtain = document.getElementById('curtain');
+const arch = document.querySelector('.arch');
+let lastArch = -1;
+const archLine = document.querySelector('.arch-line path');
+const hud = document.getElementById('hud'), hudN = document.getElementById('hudN');
+const cue = document.getElementById('cue');
+const heroL = renderLashes(document.getElementById('heroLashes'), HERO, 7, false);
+document.getElementById('hudT').textContent = HERO.n;
+
+// régua do mapeamento: 7 marcas com os milímetros
+const MM = [8, 9, 10, 11, 12, 12, 11];
+MM.forEach((mm, i) => {
+  const u = 0.1 + 0.8 * (i / (MM.length - 1)); const p = lidPoint(u);
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'tick');
+  g.style.setProperty('--th', (i / MM.length * 0.5).toFixed(3));
+  const ln = document.createElementNS(NS, 'line');
+  ln.setAttribute('x1', p.x); ln.setAttribute('x2', p.x); ln.setAttribute('y1', p.y - 18); ln.setAttribute('y2', p.y - 46);
+  const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', p.x); tx.setAttribute('y', p.y - 58); tx.textContent = mm;
+  g.append(ln, tx); map.appendChild(g);
+});
+
+// divisão do texto em palavras e caracteres, com semente
+document.querySelectorAll('[data-split]').forEach((el, n) => {
+  const mode = el.dataset.split; const text = el.textContent.trim(); const r = rng(31 + n);
+  const words = text.split(' '); const totalChars = text.replace(/ /g, '').length; let ci = 0;
+  el.textContent = '';
+  const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text;
+  const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+  words.forEach((w, wi) => {
+    const ws = document.createElement('span'); ws.className = 'w';
+    if (mode === 'w') ws.style.setProperty('--th', (wi / words.length * 0.55 + r() * 0.04).toFixed(3));
+    if (mode === 'c') {
+      [...w].forEach(ch => {
+        const cs = document.createElement('span'); cs.className = 'c'; cs.textContent = ch;
+        cs.style.setProperty('--th', (ci / totalChars * 0.62 + r() * 0.05).toFixed(3));
+        cs.style.setProperty('--jx', (14 + r() * 22).toFixed(1) + 'px');
+        ws.appendChild(cs); ci++;
+      });
+    } else ws.textContent = w;
+    vis.appendChild(ws);
+    if (wi < words.length - 1) vis.appendChild(document.createTextNode(' '));
+  });
+  el.append(sr, vis);
+});
+
+const bands = [...document.querySelectorAll('.band')].map((el, i, arr) => ({
+  el, a: +el.dataset.a, b: +el.dataset.b, first: i === 0, last: i === arr.length - 1, op: -1, k: -1, on: null
+}));
+
+let loadK = 0; const loadStart = performance.now();
+let geomEye = { dx: 0, dy: 0, s: 1 };
+function measureEye(){
+  eye.style.transform = 'none';
+  const e = eye.getBoundingClientRect(), s = document.getElementById('eyeSlot').getBoundingClientRect();
+  geomEye = { dx: s.left - e.left, dy: s.top - e.top, s: e.width ? s.width / e.width : 1 };
+  lastEyeQ = -1;
+}
+
+let lastLid = -1, lastMap = -1, lastMapK = -1, lastEyeQ = -1, lastCur = -1, lastHud = -1, lastCue = -1;
+let lastLabel = '', lastLabelAt = 0;
+function setVal(cache, v, fn){ if (Math.abs(cache - v) > 0.004 || (v === 0 && cache !== 0) || (v === 1 && cache !== 1)) { fn(v); return v; } return cache; }
+
+function render(p, now){
+  // faixas
+  bands.forEach(b => {
+    const f = Math.min(0.02, (b.b - b.a) / 3);
+    const inE = b.first ? 1 : smoothstep(p, b.a, b.a + f);
+    const outE = b.last ? 1 : 1 - smoothstep(p, b.b - f, b.b);
+    const op = inE * outE;
+    let k = clamp((p - b.a) / Math.min(0.12, (b.b - b.a) * 0.45), 0, 1);
+    if (b.first) k = Math.max(k, loadK);
+    if (Math.abs(op - b.op) > 0.004 || (op === 0 && b.op !== 0) || (op === 1 && b.op !== 1)) { b.el.style.opacity = op.toFixed(3); b.op = op; }
+    if (Math.abs(k - b.k) > 0.008 || (k === 1 && b.k !== 1) || (k === 0 && b.k !== 0)) { b.el.style.setProperty('--k', k.toFixed(3)); b.k = k; }
+    const on = op > 0.5;
+    if (on !== b.on) { b.on = on; b.el.classList.toggle('on', on); }
+  });
+  // pálpebra: desenhada no carregamento
+  lastLid = setVal(lastLid, loadK, v => lid.style.strokeDashoffset = (1 - v).toFixed(3));
+  // fios, um a um
+  const pl = clamp((p - 0.015) / 0.56, 0, 1);
+  const N = heroL.groups.length; let drawn = 0;
+  heroL.groups.forEach((g, i) => {
+    const si = i / N * 0.86;
+    let k = clamp((pl - si) / 0.14, 0, 1);
+    k = Math.round(k * 50) / 50;
+    if (k > 0.5) drawn++;
+    if (k !== g.k) { g.k = k; const off = (1 - k).toFixed(2); g.paths.forEach(pp => pp.style.strokeDashoffset = off); }
+  });
+  // contador do HUD a ~10Hz
+  const label = String(drawn).padStart(2, '0');
+  if (label !== lastLabel && now - lastLabelAt > 100) { lastLabel = label; lastLabelAt = now; hudN.textContent = label; }
+  // régua do mapeamento
+  const m = smoothstep(p, 0.28, 0.36) * (1 - smoothstep(p, 0.6, 0.67));
+  lastMap = setVal(lastMap, m, v => map.style.opacity = v.toFixed(3));
+  const mk = clamp((p - 0.3) / 0.12, 0, 1);
+  lastMapK = setVal(lastMapK, mk, v => map.style.setProperty('--k', v.toFixed(3)));
+  // assentamento: o olho sobe para o topo, a cortina desce e revela a Isabela
+  const q = smoothstep(p, 0.6, 0.9);
+  if (Math.abs(q - lastEyeQ) > 0.002 || (q === 1 && lastEyeQ !== 1) || (q === 0 && lastEyeQ !== 0)) {
+    lastEyeQ = q;
+    const s = 1 + (geomEye.s - 1) * q;
+    eye.style.transform = `translate(${(geomEye.dx * q).toFixed(1)}px,${(geomEye.dy * q).toFixed(1)}px) scale(${s.toFixed(4)})`;
+  }
+  const c = smoothstep(p, 0.64, 0.94);
+  lastCur = setVal(lastCur, c, v => { curtain.style.transform = `translateY(${(v * 101).toFixed(2)}%)`; archLine.style.strokeDashoffset = (1 - v).toFixed(3); });
+  lastArch = setVal(lastArch, smoothstep(p, 0.6, 0.66), v => arch.style.opacity = v.toFixed(3));
+  lastHud = setVal(lastHud, 1 - smoothstep(p, 0.56, 0.64), v => hud.style.opacity = v.toFixed(3));
+  lastCue = setVal(lastCue, (1 - smoothstep(p, 0.005, 0.05)) * loadK, v => cue.style.opacity = v.toFixed(3));
+}
+
+function heroProgress(){
+  const r = hero.getBoundingClientRect(); const range = hero.offsetHeight - innerHeight;
+  return range > 0 ? clamp(-r.top / range, 0, 1) : 0;
+}
+
+let target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true;
+function tick(now){
+  const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
+  if (loadK < 1) loadK = clamp((now - loadStart - 250) / 1100, 0, 1);
+  shown += (target - shown) * (1 - Math.pow(1 - 0.16, dt / 16.667));
+  const settled = Math.abs(target - shown) < 0.0005;
+  if (settled) shown = target;
+  render(shown, now);
+  if (settled && loadK >= 1) { rafId = null; lastTick = 0; }
+  else rafId = requestAnimationFrame(tick);
+}
+function onScroll(){
+  target = heroProgress();
+  if (rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
+}
+new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; if (heroOnScreen && scrubOn) onScroll(); }).observe(hero);
+
+/* ===== portão do hero estático, ao vivo ===== */
+const GATES = [
+  '(max-width: 720px)',
+  '(orientation: portrait) and (max-width: 1024px)',
+  '(orientation: portrait) and (pointer: coarse)',
+  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
+  '(prefers-reduced-motion: reduce)'
+];
+let scrubOn = false;
+function pinHeroFinal(){
+  heroL.groups.forEach(g => { g.k = 1; g.paths.forEach(pp => pp.style.strokeDashoffset = '0'); });
+  lid.style.strokeDashoffset = '0'; eye.style.transform = ''; map.style.opacity = '0';
+  curtain.style.transform = ''; arch.style.opacity = ''; archLine.style.strokeDashoffset = '';
+}
+function enableScrub(){
+  if (scrubOn) return; scrubOn = true;
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onResize);
+  bands.forEach(b => { b.op = -1; b.k = -1; b.on = null; });
+  heroL.groups.forEach(g => g.k = -1);
+  lastArch = lastLid = lastMap = lastMapK = lastEyeQ = lastCur = lastHud = lastCue = -1;
+  measureEye();
+  target = shown = heroProgress();
+  rafId = rafId || requestAnimationFrame(tick);
+}
+function disableScrub(){
+  if (!scrubOn && rafId === null) { pinHeroFinal(); return; }
+  scrubOn = false;
+  removeEventListener('scroll', onScroll); removeEventListener('resize', onResize);
+  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  pinHeroFinal();
+}
+let rzT; function onResize(){ clearTimeout(rzT); rzT = setTimeout(() => { measureEye(); onScroll(); }, 120); }
+function applyHeroMode(){ GATES.some(q => matchMedia(q).matches) ? disableScrub() : enableScrub(); }
+const MQLS = GATES.map(q => matchMedia(q));
+MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
+applyHeroMode();
+if (document.fonts) document.fonts.ready.then(() => { if (scrubOn) { measureEye(); onScroll(); } });
+
+/* ===== navegação sólida ===== */
+const nav = document.getElementById('nav'); let navSolid = null;
+function navState(){ const s = scrollY > 40; if (s !== navSolid) { navSolid = s; nav.classList.toggle('solid', s); } }
+addEventListener('scroll', navState, { passive: true }); navState();
+
+/* ===== entradas + aposentadoria dos atrasos ===== */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in'); io.unobserve(el);
+  const n = el.querySelectorAll(':scope > .wrap > .part, :scope > .part').length || 3;
+  setTimeout(() => el.classList.add('done'), 1000 + n * 110 + 200);
+}), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const liveIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+document.querySelectorAll('section').forEach(s => liveIO.observe(s));
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+/* ===== técnicas: o momento interativo ===== */
+const picks = document.getElementById('picks');
+const techEye = document.getElementById('techEye');
+const techG = document.getElementById('techLashes');
+const techSel = document.getElementById('tecnica');
+const swap = document.getElementById('techSwap');
+let cur = 0, techDrawn = false;
+TECHS.forEach((t, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pick';
+  b.innerHTML = `<b>${t.id}</b><span>${t.tag}</span>`; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  b.addEventListener('click', () => chooseTech(i)); picks.appendChild(b);
+  const o = document.createElement('option'); o.value = t.id; o.textContent = t.id; techSel.appendChild(o);
+});
+const help = document.createElement('option'); help.value = 'Quero ajuda para escolher'; help.textContent = 'Quero ajuda para escolher'; techSel.appendChild(help);
+function setCard(t){
+  document.getElementById('techTag').textContent = t.tag;
+  document.getElementById('techName').textContent = t.id;
+  document.getElementById('techDesc').textContent = t.desc;
+}
+function drawTech(i){
+  techEye.classList.remove('drawn');
+  renderLashes(techG, TECHS[i], 100 + i, true);
+  techEye.getBoundingClientRect();
+  requestAnimationFrame(() => techEye.classList.add('drawn'));
+}
+function chooseTech(i){
+  if (i === cur && techDrawn) return; cur = i;
+  [...picks.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  techSel.value = TECHS[i].id;
+  swap.classList.add('out');
+  setTimeout(() => { setCard(TECHS[i]); swap.classList.remove('out'); }, 220);
+  drawTech(i); techDrawn = true;
+}
+setCard(TECHS[0]);
+renderLashes(techG, TECHS[0], 100, true);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { drawTech(cur); techDrawn = true; o.disconnect(); } }, { threshold: 0.35 }).observe(techEye);
+document.getElementById('techPick').addEventListener('click', () => { techSel.value = TECHS[cur].id; });
+
+/* ===== movimento reduzido ao vivo ===== */
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
+  if (e.matches) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in', 'done')); techEye.classList.add('drawn'); }
+  applyHeroMode();
+});
+
+/* ===== formulário: abre o WhatsApp com a mensagem pronta ===== */
+const form = document.getElementById('form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = form.nome.value.trim();
+  const err = document.getElementById('nomeErr');
+  if (!nome) { err.classList.add('show'); form.nome.focus(); return; }
+  err.classList.remove('show');
+  const sob = form.sobrenome.value.trim();
+  const msg = form.msg.value.trim();
+  const lines = [
+    `Oi, Isabela! Sou ${nome}${sob ? ' ' + sob : ''} e quero agendar um horário.`,
+    `Técnica: ${form.tecnica.value}`,
+    `${form.tipo.value}`,
+    `Melhor período: ${form.periodo.value}`
+  ];
+  if (msg) lines.push(`Obs.: ${msg}`);
+  const url = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+  document.getElementById('waAgain').href = url;
+  window.open(url, '_blank', 'noopener');
+  form.classList.add('sent');
+});
+form.nome.addEventListener('input', () => document.getElementById('nomeErr').classList.remove('show'));
+})();
+</script>
+</body>
+</html>
