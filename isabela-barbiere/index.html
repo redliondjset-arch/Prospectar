@@ -195,8 +195,31 @@ h2.title{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,4.4vw
 .tech-card h3{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1.1;margin:10px 0 12px}
 .tech-card p{color:var(--text-secondary);min-height:5.2em}
 .tech-card .btn{margin-top:20px}
-.swap{transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
-.swap.out{opacity:0;transform:translateY(8px)}
+.swap{transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.swap.out-l{opacity:0;transform:translateX(-32px)}
+.swap.out-r{opacity:0;transform:translateX(32px)}
+.swap.snap{transition:none}
+.tech-stage{touch-action:pan-y;cursor:grab}
+.tech-stage.grabbing{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.tech-card,.tech-eye{transition:transform .55s var(--ease-out)}
+.tech-stage.grabbing .tech-card,.tech-stage.grabbing .tech-eye{transition:none}
+.tech-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}
+.tech-nav .arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(127,141,121,.55);background:transparent;color:var(--accent-hover);cursor:pointer;display:grid;place-items:center;transition:background-color .3s var(--ease-out),border-color .3s var(--ease-out),transform .3s var(--ease-out)}
+.tech-nav .arrow:hover{border-color:var(--accent);background:rgba(86,112,78,.08)}
+.tech-nav .arrow:active{transform:scale(.92)}
+.tech-nav .arrow svg{width:18px;height:18px}
+.dots{display:flex;align-items:center;gap:2px}
+.dots button{width:22px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-muted);transition:background-color .3s var(--ease-out),transform .3s var(--ease-out)}
+.dots button[aria-current="true"]::before{background:var(--accent);transform:scale(1.45)}
+.swipe-hint{display:none;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary);transition:opacity .5s var(--ease-out)}
+.swipe-hint i{display:block;width:26px;height:1px;background:var(--accent-muted);position:relative}
+.live .swipe-hint i:first-child{animation:nudgeL 2.6s var(--ease-io) -.6s infinite}
+.live .swipe-hint i:last-child{animation:nudgeR 2.6s var(--ease-io) -.6s infinite}
+@keyframes nudgeL{50%{transform:translateX(-6px)}}
+@keyframes nudgeR{50%{transform:translateX(6px)}}
+.swipe-hint.used{opacity:0}
+@media (pointer:coarse){.swipe-hint{display:flex}}
 
 /* resultados */
 .gal-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
@@ -409,10 +432,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="kicker">Escolha o seu efeito</div>
         <h2 class="title" id="tec-t">Sete jeitos de abrir o olhar.</h2>
       </div>
-      <p class="lede">Toque em uma técnica e veja os fios mudarem. A que você escolher já entra no seu pedido de horário.</p>
+      <p class="lede">Toque em uma técnica ou deslize o card para o lado e veja os fios mudarem. A que você escolher já entra no seu pedido de horário.</p>
     </div>
     <div class="picks part" id="picks" role="group" aria-label="Técnicas"></div>
-    <div class="tech-stage part">
+    <div class="tech-stage part" id="techStage">
       <svg class="tech-eye" id="techEye" viewBox="0 -50 1000 310" aria-hidden="true">
         <path class="lid" d="M70 150 Q 480 330 930 120"/>
         <g id="techLashes"></g>
@@ -423,7 +446,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <h3 id="techName">Fio a Fio</h3>
           <p id="techDesc"></p>
         </div>
+        <div class="tech-nav">
+          <button type="button" class="arrow" id="techPrev" aria-label="Técnica anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="dots" id="techDots" aria-label="Técnicas"></div>
+          <button type="button" class="arrow" id="techNext" aria-label="Próxima técnica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
         <a class="btn" href="#agendar" id="techPick">Quero este efeito</a>
+        <div class="swipe-hint" id="swipeHint" aria-hidden="true"><i></i>deslize para o lado<i></i></div>
       </div>
     </div>
   </div>
@@ -796,14 +825,82 @@ function drawTech(i){
   techEye.getBoundingClientRect();
   requestAnimationFrame(() => techEye.classList.add('drawn'));
 }
-function chooseTech(i){
-  if (i === cur && techDrawn) return; cur = i;
+const dotsBox = document.getElementById('techDots');
+TECHS.forEach((t, i) => {
+  const d = document.createElement('button'); d.type = 'button';
+  d.setAttribute('aria-label', t.id); d.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+  d.addEventListener('click', () => chooseTech(i)); dotsBox.appendChild(d);
+});
+const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+let swapT = null;
+function chooseTech(i, dir){
+  if (i === cur && techDrawn) return;
+  if (!dir) dir = i > cur ? 1 : -1;
+  cur = i;
   [...picks.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  [...dotsBox.children].forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
   techSel.value = TECHS[i].id;
-  swap.classList.add('out');
-  setTimeout(() => { setCard(TECHS[i]); swap.classList.remove('out'); }, 220);
+  // a fileira de nomes acompanha a técnica escolhida
+  const pb = picks.children[i];
+  if (picks.scrollWidth > picks.clientWidth + 2) picks.scrollTo({ left: pb.offsetLeft - picks.offsetLeft - (picks.clientWidth - pb.offsetWidth) / 2, behavior: RMQ.matches ? 'auto' : 'smooth' });
+  // o texto sai para o lado do gesto e entra pelo outro
+  clearTimeout(swapT);
+  swap.classList.remove('out-l', 'out-r', 'snap');
+  swap.classList.add(dir > 0 ? 'out-l' : 'out-r');
+  swapT = setTimeout(() => {
+    setCard(TECHS[i]);
+    swap.classList.add('snap');
+    swap.classList.remove('out-l', 'out-r');
+    swap.classList.add(dir > 0 ? 'out-r' : 'out-l');
+    swap.getBoundingClientRect();
+    swap.classList.remove('snap', 'out-l', 'out-r');
+  }, 200);
   drawTech(i); techDrawn = true;
 }
+const stepTech = dir => chooseTech((cur + dir + TECHS.length) % TECHS.length, dir);
+document.getElementById('techPrev').addEventListener('click', () => stepTech(-1));
+document.getElementById('techNext').addEventListener('click', () => stepTech(1));
+picks.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault(); stepTech(e.key === 'ArrowRight' ? 1 : -1); picks.children[cur].focus();
+});
+
+/* deslizar com o dedo (ou arrastar com o mouse) */
+const techStage = document.getElementById('techStage');
+const techCard = techStage.querySelector('.tech-card');
+const hint = document.getElementById('swipeHint');
+let sx = 0, sy = 0, dx = 0, tracking = false, axis = null, killClick = false;
+techStage.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  tracking = true; axis = null; dx = 0; sx = e.clientX; sy = e.clientY;
+});
+techStage.addEventListener('pointermove', e => {
+  if (!tracking) return;
+  dx = e.clientX - sx; const dy = e.clientY - sy;
+  if (axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+    axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (axis === 'x') { techStage.classList.add('grabbing'); try { techStage.setPointerCapture(e.pointerId); } catch (_) {} }
+  }
+  if (axis !== 'x') return;
+  const pull = dx / (1 + Math.abs(dx) / 260);           // resistência suave, como um card de verdade
+  techCard.style.transform = `translateX(${(pull * 0.55).toFixed(1)}px) rotate(${(pull * 0.012).toFixed(2)}deg)`;
+  techEye.style.transform = `translateX(${(pull * 0.18).toFixed(1)}px)`;
+});
+function endDrag(){
+  if (!tracking) return; tracking = false;
+  if (axis === 'x') {
+    techStage.classList.remove('grabbing');
+    techCard.style.transform = ''; techEye.style.transform = '';
+    if (Math.abs(dx) > 48) { stepTech(dx < 0 ? 1 : -1); hint.classList.add('used'); }
+    killClick = Math.abs(dx) > 8;
+    setTimeout(() => { killClick = false; }, 60);
+  }
+  axis = null;
+}
+techStage.addEventListener('pointerup', endDrag);
+techStage.addEventListener('pointercancel', endDrag);
+techStage.addEventListener('click', e => { if (killClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+techStage.addEventListener('dragstart', e => e.preventDefault());
 setCard(TECHS[0]);
 renderLashes(techG, TECHS[0], 100, true);
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { drawTech(cur); techDrawn = true; o.disconnect(); } }, { threshold: 0.35 }).observe(techEye);
